@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Places Autocomplete</title>
+</head>
+<body>
+  <input type="text" id="inputField" name="address1" placeholder="Type something..." />
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDgigk77IBdQHFE6nJzQRLezZENXG0eAR0&libraries=places"></script>
+
+  <script>
+    // Ensure script runs after DOM is loaded
+    document.addEventListener('DOMContentLoaded', function () {
+      var searchInput = document.getElementById('inputField');
+
+      // Check if the element exists and is an HTMLInputElement
+      if (searchInput && searchInput instanceof HTMLInputElement) {
+        var autocomplete = new google.maps.places.Autocomplete(searchInput, {
+          types: ['geocode'],
+          // componentRestrictions: { country: 'us' } // optional
+        });
+
+        autocomplete.addListener('place_changed', function () {
+          var place = autocomplete.getPlace();
+          console.log('Selected place:', place);
+        });
+      } else {
+        console.error("Element not found or not an input field.");
+      }
+    });
+  </script>
+</body>
+</html>

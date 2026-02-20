@@ -1,0 +1,317 @@
+<?php
+include  './config/config.php';
+include './m1_ext/script1.php';
+if(isset($_GET['pro'])) {
+	$_SESSION['prosperid'] = $_GET['pro'];
+	$indexArray = unserialize(base64_decode($_GET['pro']));
+}
+if(isset($_GET['s']) && $_GET['s'] == 'success') {
+	$paymentArray = unserialize(base64_decode($_GET['pro2']));
+	$indexArray = unserialize(base64_decode($paymentArray['pro']));
+}
+
+// echo '<pre>';
+// print_r($indexArray);
+
+
+
+// For User IP..............................................
+
+	function getUserIP() {
+	    if( array_key_exists('HTTP_X_FORWARDED_FOR', $_SERVER) && !empty($_SERVER['HTTP_X_FORWARDED_FOR']) ) 
+	    {
+	        if (strpos($_SERVER['HTTP_X_FORWARDED_FOR'], ',')>0) 
+	        {
+	            $addr = explode(",",$_SERVER['HTTP_X_FORWARDED_FOR']);
+	            return trim($addr[0]);
+	        } 
+	        
+	        else 
+	        {
+	            return $_SERVER['HTTP_X_FORWARDED_FOR'];
+	        }
+	    }
+	    else {
+	        return $_SERVER['REMOTE_ADDR'];
+	    }
+	}
+
+	$ipaddress = getUserIP();
+?>
+<!doctype html>
+	<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Gluco Maxum</title>
+		<link href="./css/ebook.css" rel="stylesheet" type="text/css">
+		<link rel="stylesheet" type="text/css" href="./css/colorbox/colorbox.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+		<style>
+		@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+	</style>
+	<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared/vwo.php'; ?>
+	<?php include $_SERVER['DOCUMENT_ROOT'] . '/inc/google_optimize.php'; ?>
+	<!--  ------------------------------------------------------------------------------------GTM,VWO and HasOffers Tracking Section -----------------------------------------------------------------------------------------------  -->
+	<?php
+	if(!isset($_SESSION['gtm_conversion_step9_tracked'])){
+		$_SESSION['gtm_conversion_step9_tracked'] = 0;
+	}
+	if(!isset($_SESSION['gtm_conversion_step8_tracked'])){
+		$_SESSION['gtm_conversion_step8_tracked'] = 0;
+	}
+	if(isset($_SESSION['step8_purchased']) && $_SESSION['step8_purchased']){
+		$mystep=8;
+	}
+	else{
+		$mystep=9;
+	}
+	$_SESSION['step11_purchased'] = false;
+	if(!isset($_SESSION['PAGE_VARIABLES_SET'])){
+		$_SESSION['PAGE_VARIABLES_SET'] = $mystep+1;
+	}
+	if($_SESSION['PAGE_VARIABLES_SET'] == $mystep+1){
+		if("Thankyou" == $_SESSION['PAGE_PRODUCT_NAME']){
+			$_SESSION['PAGE_STAGE_NO'] = $_SESSION['PAGE_STAGE_NO'] + 1;
+		}
+		else{
+			$_SESSION['PAGE_STEP_NO'] = $_SESSION['PAGE_STEP_NO'] + 1;
+			$_SESSION['PAGE_STAGE_NO'] = 1;
+			$_SESSION['PAGE_PRODUCT_NAME']=STEP13_PRODUCT_NAME;
+		}
+		$_SESSION['PAGE_VARIABLES_SET'] = 11;
+	}
+	?>
+	<!--tracked information in gtm-->
+	<?php if(isset($_SESSION['gtm_conversion_step'.$mystep.'_orderid']) && isset($_SESSION['gtm_conversion_step'.$mystep.'_total']) && ($_SESSION['gtm_conversion_step'.$mystep.'_tracked'] == 0 )): ?>
+	<!-- Ecommerce Tracking -->
+	<script type="text/javascript">
+		dataLayer=[{
+			'transactionId': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_orderid']; ?>',
+			'transactionTotal': '<?php if($_SESSION ["sisPurchased"] == "yes" && $_SESSION['gtm_conversion_safe_tracked']==false){echo $_SESSION['gtm_conversion_step'.$mystep.'_total']+ $_SESSION['gtm_conversion_safe_total'];}else{echo $_SESSION['gtm_conversion_step'.$mystep.'_total'];} ?>',
+			'transactionProducts': [{
+				'name': '<?php echo constant('STEP'.$mystep.'_PRODUCT_NAME') ; ?>',
+				'sku': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_product_id']; ?>',
+				'category': '<?php echo STEP1_PRODUCT_NAME ; ?>',
+				'price': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_total']; ?>',
+				'quantity': '1'
+			}],
+			'transactionCampaign': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_campaign_id']; ?>',
+			'funnel': '<?php echo FUNNEL ; ?>',
+			'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+			'previousFunnelStep': 'STEP <?php echo $_SESSION['PREVIOUS_PAGE_STEP'] ; ?>',
+			'currentFunnelStep' :'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP13_PRODUCT_NAME) ; ?>',
+			'previousAction': 'Purchased',
+			'userID': '<?php echo $_SESSION['gtm_conversion_customer_id']; ?>'
+		}];
+	</script>
+	<?php $_SESSION['gtm_conversion_step'.$mystep.'_tracked'] = 1; ?>
+<?php elseif ($_SESSION['gtm_conversion_step'.$mystep.'_tracked'] == 0 ) : ?>
+	<script>
+		dataLayer=[{
+			'funnel': '<?php echo FUNNEL ; ?>',
+			'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+			'previousFunnelStep': 'STEP <?php echo $_SESSION['PREVIOUS_PAGE_STEP'] ; ?>',
+			'currentFunnelStep' :'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP13_PRODUCT_NAME) ; ?>',
+			'previousAction': 'Declined',
+			'userID': '<?php echo $_SESSION['gtm_conversion_customer_id']; ?>'
+		}];
+	</script>
+	<?php $_SESSION['gtm_conversion_step'.$mystep.'_tracked'] = 1; ?>
+	<!-- END: Ecommerce Tracking -->
+<?php endif; ?>
+<?php
+$_SESSION['PREVIOUS_PAGE_STEP']=$_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP13_PRODUCT_NAME;		
+?>
+</head>
+
+<body>
+	<div class="up-bg">
+		<div class="up-top-hdr">SPECIAL OFFER ACTIVATED - DO NOT EXIT OR CLOSE THIS PAGE!</div>
+		<div id="container">
+			<div class="upBox">
+				<div class="upWdt"> 
+					<img src="./images/up-logo.png" class="up-logo">
+				</div>
+				<div class="up-hd"><p>WAIT! NEW VIP CUSTOMER ONE-TIME SPECIAL!</p></div>
+				<div class="upProdBox">
+					<div class="up-prd-lft">
+						<img src="./images/cover.png" class="ups-prd">
+<!--						<img src="./images/ebook-seal.png" class="up-seal"> -->
+						<div class="prd-lftBox">
+							<img src="./images/ebook-quote.png" class="quto-img">
+							<div class="clearall"></div>
+							<p class="uplft-t1">Thank you for this amazing mag!  I've learned so much about reducing my blood pressure!</p>
+							<p class="uplft-t2">- Cayson Bryan</p>
+						</div>   
+					</div>
+					<div class="up-prd-rgt">
+						<p class="prd-rgr-t1">DISCOVER HOW TO:<br/>
+						<ul class="discover"><li style="list-style:disc;">Lower blood pressure</li><li style="list-style:disc;">Control blood sugar</li></ul><ul class="discover"><li style="list-style:disc;">Reduce inflammation</li></ul>
+						<p class="discover">All with these health secrets you need to know!</p>
+							</p>
+						<div class="clearall"></div>
+						<div class="up-price-box">
+							<ul class="up1-prc-list">
+								<li style="width:30%;">
+									<img src="./images/save50.png">
+								</li> 
+								<li style="width:70%;"><p class="up-price-box-hd"><strong>Claim Your VIP Savings</strong>:</p>
+									<p class="up1-prc-list-p3"><sup>$</sup>19.93</p>
+								</li>   
+							</ul>
+							<p class="clearall"></p>
+							<a id="addToCart" href="javascript:void(0);"><img src="./images/ebook-btn.png" class="up-btn pulse"></a>
+						</div>
+					</div>
+				</div>
+				<div class="clearall"></div>	
+				<a href="javascript:void(0);" class="no-thank"><img src="./images/no-thnx.png"> No thanks, I’m not interested</a>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		<div class="ftr-txt">
+			<a href="/shared/ebook-terms.php" class="fancybox">Terms & Conditions</a> | <a href="/shared/ebook-privacy.php" class="fancybox">Privacy Policy</a> | <a href="/shared/ebook-contact.php" class="fancybox">Contact Us</a><br /><span>Copyright &copy; <?php echo date("Y"); ?> - Healthy Habits</span>
+		</div>
+	</footer>
+
+	<form name='opt_in_form' id='opt_in_form' action='<?php echo $_SERVER['PHP_SELF']; ?>' method='post'>
+		<input type="hidden" name="pro2" id="pro2" value="<?php if(isset($_GET['pro2']))echo $_GET['pro2'];?>" />
+		<input type="hidden" name="s1ord" id="s1ord" value="<?php if(isset($_SESSION['gtm_conversion_main_orderid']))echo $_SESSION['gtm_conversion_main_orderid'];?>" />
+		<input type="hidden" id="nothanks" name="nothanks" value="0" />
+		<input type="hidden" id="mystep" name="mystep" value="13" />
+	</form>
+
+	<?php include './includes/footer.php';?>
+
+	<!-- Loading Gif-->
+	<div id="loading" class="loading-bg" style="display:none;">
+		<div class="loading-bar">
+			<h1 style="font-family: 'Open Sans Condensed', sans-serif; font-size: 45px; margin-top: 70px;">Finalizing Your Order</h1>
+			<p>Thank you. We are processing your order.</p>
+			<p>
+				<img src="./images/loader.gif" data-pin-nopin="true">
+			</p>
+		</div>
+	</div>
+
+	<script type="text/javascript">
+		const str = "<?=$indexArray['fields_phone']?>";
+		let phn = str.replace(/[^0-9]/g, "");
+		let year = '20' + '<?=$paymentArray['fields_expyear']?>'; 
+		//alert(phn);
+		
+
+		function loading() {
+        // add the overlay with loading image to the page
+        showLoadingPopup();
+
+
+        // Ebook API code .......
+
+
+        var upsellProps = {
+        	campaignId: 55,
+        	affId: 'E765957F',
+        	product1_id: 315,
+        	product1_qty: 1,
+        	salesUrl: window.location.href,
+        };
+
+        var clientData = {
+
+        	firstName: '<?=$indexArray['fields_fname']?>',
+        	lastName: '<?=$indexArray['fields_lname']?>',
+        	postalCode: '<?=$indexArray['fields_zip']?>',
+        	city: '<?=$indexArray['fields_city']?>',
+        	state: '<?=$indexArray['fields_state']?>',
+        	country: 'US',
+        	address1: '<?=$indexArray['fields_address1']?>',
+        	address2: '',
+        	emailAddress: '<?=$indexArray['fields_email']?>',
+        	phoneNumber: phn,
+        	cardNumber: '<?=$paymentArray['cc_number']?>',
+        	cardMonth: '<?=$paymentArray['fields_expmonth']?>',
+        	cardYear: year,
+        	cardSecurityCode: '<?=$paymentArray['cc_cvv']?>',
+        	ipAddress: '<?=$ipaddress?>'
+
+        };
+
+        console.log(clientData);
+
+        var searchParams = new URLSearchParams(Object.assign(upsellProps,
+        	clientData)).toString();
+
+        fetch('https://api.revenue.media/upsell?'+ (searchParams), {
+        	method: 'POST',
+        	body: '',
+        	redirect: 'follow',
+        }).then(response => response.text())
+        .then((result) => {console.log(result);
+
+        	document.opt_in_form.submit();
+
+        })
+        .catch((error) => {
+        	console.log(error);
+        	document.opt_in_form.submit();
+        });
+
+
+        
+    }
+
+    function subparam() {
+    	document.getElementById('nothanks').value = '1';
+    	$j(".no-thank").on("click", function(){});
+
+    	setTimeout(function() {
+    		$j(".no-thank").on("click", function(e) {
+    			e.preventDefault();
+    			subparam();
+    		});
+    	}, 3000);
+
+    	document.opt_in_form.submit();
+    }
+
+    $j(document).ready(function() {
+    	$j(".no-thank").on("click",function(e) {
+    		e.preventDefault();
+    		subparam();
+    	});
+
+    	$j("#addToCart").on("click",function(e) {
+    		e.preventDefault();
+    		loading();
+    	});
+
+    	var cboxOptions = {
+    		width: '95%',
+    		height: '95%',
+    		maxWidth: '960px',
+    		maxHeight: '960px',
+    	}
+
+    	$j('a.fancybox').click(function(e){
+    		e.preventDefault();
+    		var url=$j(this).attr('href');
+    		$j.colorbox({
+    			width: cboxOptions.width,
+    			height: cboxOptions.height,
+    			maxWidth: cboxOptions.maxWidth,
+    			maxHeight: cboxOptions.maxHeight,
+    			href:url
+    		});
+    		return false;
+    	});
+    });
+</script>
+
+</body>
+</html>

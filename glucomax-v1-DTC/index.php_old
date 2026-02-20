@@ -1,0 +1,794 @@
+<?php include_once 'includes/header.php'; ?>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="format-detection" content="telephone=no">
+
+<!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+<![endif]-->
+
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<link rel="stylesheet" type="text/css" href="css/flipclock.css">
+<link rel="stylesheet" type="text/css" href="css/smarty.css">
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.min.css">
+<link rel="stylesheet" href="./assets/vanilla-modal/modal.css">
+<style>
+  .bnrhm-lft-cust {
+  bottom: 168px;
+  height: 121px;
+  left: -189px;
+  width: 124px;
+  position: absolute;
+  z-index: 2;
+  }
+  .bnrhm-lft-cust2 {
+    bottom: 104px;
+    height: 124px;
+    right: 90px;
+    width: 134px;
+    position: absolute;
+    z-index: 2;
+  }
+
+@media(max-width:1309px){
+    .bnrhm-lft-cust{
+        left: -140px;
+    }
+}
+</style>
+<script type="text/javascript">
+	function getDate(days) {  
+	var dayNames = new Array("Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday");    
+	var monthNames = new Array("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec");    
+	var now = new Date();   
+	now.setDate(now.getDate() + days);   
+	var nowString =  dayNames[now.getDay()] + ", " + monthNames[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear();   
+	document.write(nowString); 
+	}
+</script>  
+<!--GTM,VWO and HasOffers Tracking Section-->
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared_bsd/vwo.php'; ?>
+<?php
+$_SESSION['PAGE_STEP_NO']=1;
+$_SESSION['PAGE_STAGE_NO']=0;
+$_SESSION['PAGE_PRODUCT_NAME']=STEP1_PRODUCT_NAME;
+$_SESSION['PREVIOUS_PAGE_STEP']="";
+
+if(STEP1_PRODUCT_NAME == $_SESSION['PAGE_PRODUCT_NAME']){
+  $_SESSION['PAGE_STAGE_NO'] = $_SESSION['PAGE_STAGE_NO'] + 1;
+}
+else{
+  $_SESSION['PAGE_STEP_NO'] = $_SESSION['PAGE_STEP_NO'] + 1;
+  $_SESSION['PAGE_STAGE_NO'] = 1;
+  $_SESSION['PAGE_PRODUCT_NAME']=STEP1_PRODUCT_NAME;
+}
+$_SESSION['PREVIOUS_PAGE_STEP']=$_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP1_PRODUCT_NAME;
+?>
+<script>
+ dataLayer=[{
+  'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+   'funnel': '<?php echo FUNNEL ; ?>',
+   'currentFunnelStep': 'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP1_PRODUCT_NAME) ; ?>'
+ }];
+</script>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared_bsd/gtm.php'; ?>
+</head>
+
+<body id="body">
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared_bsd/gtm_noscript.php'; ?>
+<div class="page-top">
+	<div class="container">
+    	<p class="p1-pgtop"><span class="span1">WARNING:</span> Due to extremely high media demand, there is limited supply of <span>Gluco Maxum</span> in stock as of <span class="span1"><script type="text/javascript">getDate(0);</script></span></p>
+    </div>
+</div>
+<!--================-->
+<div class="banner-hm">
+	<div class="container">
+    	<div class="bnrhm-lft">
+        	<div class="bnrhm-lft-in1">
+        		<img src="images/logo.png" class="logo" width="240" height="73">
+             <img src="images/20-years-logo.webp" alt="celebrating" class='clbrt-logo'  width="95" height="76">   
+            </div>
+            <img src="images/p1img-bnr.png" class="p1img-bnr" width="517" height="111">
+            <p class="p2-bnrhm">Safely & Naturally</p>
+            
+            <p class="p3-bnrhm">Melt Away Excess Pounds, Fast</p>
+            
+            <p class="p4-bnrhm">#1 Formula on the marketplace for managing healthy blood levels.</p>
+
+            <ul class="points-bnrhm">
+                <li><span>Balances</span> Blood Sugar Levels</li>
+                <li><span>Lowers</span> Bad Cholesterol (LDL)</li>
+                <li><span>Increases</span> Good Cholesterol (HDL)</li>
+                <li><span>Reverses</span> Insulin Resistance</li>
+                <li><span>Regulates</span> Blood Pressure</li>
+            </ul>
+            
+            <img src="images/arwtxt-bnr.png" class="arwtxt-bnr" width="512" height="84">
+            <img src="images/contactless.png" class="bnrhm-lft-cust">
+            <img src="images/prod-bnr.png" class="prod-bnr">
+            <img src="images/seal.png" class="product-guarantee-seal" width="100" height="101">
+            <div class="rvw-no" id="fades">
+            	<p class="p5-bnrhm"><img src="images/eye-bnr.png" class="eye-bnr" width="25" height="15">13 others are viewing this offer right now!</p>
+            	<p class="p5-bnrhm"><img src="images/eye-bnr.png" class="eye-bnr" width="25" height="15">25 people bought this in the last hour!</p>
+            </div>
+
+        </div>
+        <!---------------------->
+        <div class="bnrhm-rgt" id="formid">
+        	<p class="p6-bnrhm"><img src="images/flag.png" class="flag-bnrhm" width="41" height="32">
+          <span>Internet Exclusive Offer Available to U.S. Residents Only</span>
+        </p>
+
+        <p class="approved-txt" style="display: none"><b><span>APPROVED!</span> Free Bottle Packages Confirmed</b> Limited supply available as of <span class="txt-red"><?php echo date("l, m/d/Y"); ?>.</span> We currently have product <span class="txt-bld">in stock</span> and ready to ship within 24 hours. <br> Sell Out Risk: <span class='txt-red'>HIGH</span></p>
+                
+            <div class="formdiv-bnrhm">
+            	<div class="formdiv-bnrhm-top">
+            		<img src="images/frmtop-txthm.png" class="form-top-hm" width="284" height="58">
+                    <div class="timer-bg">
+                    	<img src="images/timer-bg-brdr.jpg" class="timer-bg-brdr" width="306" height="3">
+                        <div class="timer-bgin">
+                        	<img src="images/timeric.png" class="timeric-bnrhm" width="20" height="24">
+                        	<div class="clock"></div>
+                        </div>
+                        <img src="images/timer-bg-brdr.jpg" class="timer-bg-brdr" width="306" height="3">
+					</div>
+
+                </div>
+                <div class="form-bnrhm">
+                	<form name='opt_in_form' id='opt_in_form' method="post" onsubmit="return form_validator();">
+                        <div class="frm-field1">
+                            <input type="text" name="fields_fname" id="fields_fname" class="ip-field" placeholder="First Name">
+                        </div>
+                        <div class="frm-field1">
+                            <input type="text" name="fields_lname" id="fields_lname" class="ip-field" placeholder="Last Name">
+                        </div>
+                        <div class="frm-field1">
+                            <input type="text" name="fields_email" id="fields_email" class="ip-field" placeholder="Email">
+                        </div>
+                        <div class="frm-field1">
+                            <input type="text" name="fields_phone" id="fields_phone" class="ip-field" placeholder="Phone Number">
+                        </div>
+                        <div class="frm-field1">
+                            <input type="text" name="fields_address1" id="fields_address1" class="ip-field" placeholder="Address" autocomplete="smarty" aria-autocomplete="list">
+                            <ul class="address-menu" style="display:none;"></ul>
+                        </div>
+                        <div class="frm-field1">
+                            <input type="text" name="fields_city" id="fields_city" class="ip-field" placeholder="City">
+                        </div> 
+                        <div class="frm-field1">
+                            <select class="ip-field" name="fields_state" id="fields_state">
+                               <option value='' onclick=''>Select State</option>                           
+                               <option value='AL' onclick=''  >Alabama (AL)</option>
+                               <option value='AK' onclick=''  >Alaska (AK)</option>
+                               <option value='AS' onclick=''  >American Samoa (AS)</option>
+                               <option value='AZ' onclick=''  >Arizona (AZ)</option>
+                               <option value='AR' onclick=''  >Arkansas (AR)</option>
+                               <!-- <option value='AE-A' onclick=''  >Armed Forces Africa (AE)</option>
+                               <option value='AA' onclick=''  >Armed Forces Americas (AA)</option>
+                               <option value='AE-C' onclick=''  >Armed Forces Canada (AE)</option>
+                               <option value='AE-E' onclick=''  >Armed Forces Europe (AE)</option>
+                               <option value='AE-M' onclick=''  >Armed Forces Middle East (AE)</option>
+                               <option value='AP' onclick=''  >Armed Forces Pacific (AP)</option> -->
+                               <option value='CA' onclick=''  >California (CA)</option>
+                               <option value='CO' onclick=''  >Colorado (CO)</option>
+                               <option value='CT' onclick=''  >Connecticut (CT)</option>
+                               <option value='DE' onclick=''  >Delaware (DE)</option>
+                               <option value='DC' onclick=''  >District of Columbia (DC)</option>
+                               <option value='FM' onclick=''  >Federated States of Micronesia (FM)</option>
+                               <option value='FL' onclick=''  >Florida (FL)</option>
+                               <option value='GA' onclick=''  >Georgia (GA)</option>
+                               <option value='GU' onclick=''  >Guam (GU)</option>
+                               <option value='HI' onclick=''  >Hawaii (HI)</option>
+                               <option value='ID' onclick=''  >Idaho (ID)</option>
+                               <option value='IL' onclick=''  >Illinois (IL)</option>
+                               <option value='IN' onclick=''  >Indiana (IN)</option>
+                               <option value='IA' onclick=''  >Iowa (IA)</option>
+                               <option value='KS' onclick=''  >Kansas (KS)</option>
+                               <option value='KY' onclick=''  >Kentucky (KY)</option>
+                               <option value='LA' onclick=''  >Louisiana (LA)</option>
+                               <option value='ME' onclick=''  >Maine (ME)</option>
+                               <option value='MD' onclick=''  >Maryland (MD)</option>
+                               <option value='MA' onclick=''  >Massachusetts (MA)</option>
+                               <option value='MI' onclick=''  >Michigan (MI)</option>
+                               <option value='MN' onclick=''  >Minnesota (MN)</option>
+                               <option value='MS' onclick=''  >Mississippi (MS)</option>
+                               <option value='MO' onclick=''  >Missouri (MO)</option>
+                               <option value='MT' onclick=''  >Montana (MT)</option>
+                               <option value='NE' onclick=''  >Nebraska (NE)</option>
+                               <option value='NV' onclick=''  >Nevada (NV)</option>
+                               <option value='NH' onclick=''  >New Hampshire (NH)</option>
+                               <option value='NJ' onclick=''  >New Jersey (NJ)</option>
+                               <option value='NM' onclick=''  >New Mexico (NM)</option>
+                               <option value='NY' onclick=''  >New York (NY)</option>
+                               <option value='NC' onclick=''  >North Carolina (NC)</option>
+                               <option value='ND' onclick=''  >North Dakota (ND)</option>
+                               <option value='MP' onclick=''  >Northern Mariana Islands (MP)</option>
+                               <option value='OH' onclick=''  >Ohio (OH)</option>
+                               <option value='OK' onclick=''  >Oklahoma (OK)</option>
+                               <option value='OR' onclick=''  >Oregon (OR)</option>
+                               <option value='PA' onclick=''  >Pennsylvania (PA)</option>
+                               <option value='PR' onclick=''  >Puerto Rico (PR)</option>
+                               <option value='MH' onclick=''  >Republic of Marshall Islands (MH)</option>
+                               <option value='RI' onclick=''  >Rhode Island (RI)</option>
+                               <option value='SC' onclick=''  >South Carolina (SC)</option>
+                               <option value='SD' onclick=''  >South Dakota (SD)</option>
+                               <option value='TN' onclick=''  >Tennessee (TN)</option>
+                               <option value='TX' onclick=''  >Texas (TX)</option>
+                               <option value='UT' onclick=''  >Utah (UT)</option>
+                               <option value='VT' onclick=''  >Vermont (VT)</option>
+                               <option value='VI' onclick=''  >Virgin Islands of the U.S. (VI)</option>
+                               <option value='VA' onclick=''  >Virginia (VA)</option>
+                               <option value='WA' onclick=''  >Washington (WA)</option>
+                               <option value='WV' onclick=''  >West Virginia (WV)</option>
+                               <option value='WI' onclick=''  >Wisconsin (WI)</option>
+                               <option value='WY' onclick=''  >Wyoming (WY)</option>	
+                            </select>
+                        </div> 
+                        <div class="frm-field1">
+                            <select class="ip-field">                           
+                                <option value="">United States</option>                            
+                            </select>
+                        </div>
+                        <div class="frm-field1">
+                            <input type="text" name="fields_zip" id="fields_zip" class="ip-field" placeholder="Zip Code">
+                        </div>
+                        <input type="hidden" name="funnel_type" value="order created from: GM-V1" />
+                        <input class="btn-bnrhm pulse" src="images/btn-ordr.png" type="image" width="280" height="65">
+                        <img src="images/mcfee.png" class="security-bnrhm" width="270" height="37">
+    <input type='hidden' name = 'mystep' value='prospect' />
+    <input type='hidden' id='campaign_id' name='campaign_id' value='<?php echo STEP1_CAMPAIGN_ID_USA; ?>' />
+    <input type="hidden" name="hasFormSubmitted" id="hasFormSubmitted" value="" />
+    <?php
+    foreach($_GET as $key => $value) {
+      echo "<input type='hidden' name='".strtoupper(safeRequest($key))."' value='".safeRequest($_GET[$key])."'>";
+      echo "<input type='hidden' name='".safeRequest($key)."' value='".safeRequest($_GET[$key])."'>";
+    }
+    ?>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<!--========section1========-->
+<div class="section1">
+	<div class="container">
+    	<div class="sec1-in">
+        	<p class="hdng1 p1-sec1">Do You Suffer <br>From Any of The Following Symptoms</p>
+            <div class="points1-sec1">
+            	<img src="images/img-points1-sec1.png" class="img-points1-sec1" width="966" height="253">
+                <ul>
+                	<li>Have you been diagnosed with a heart problem?</li>
+                    <li>Have you been diagnosed with Type <br>2 Diabetes?</li>
+                    <li>Do you suffer from high blood sugar & blood pressure? </li>
+                    <li>Are you overweight <br>for your age & body type?</li>
+                </ul>
+            </div>
+            <p class="p2-sec1"><span class="span1">If you answered <span class="span2">"Yes"</span>to any of these questions!</span>
+            					<b>Gluco Maxum</b> Can Reduce Your<br>
+<span class="span3"><span class="span4">Blood Sugar</span> & Help You <span class="span4">Lose Excess Weight</span> Fast & Effectively!</span></p>
+
+			<div class="sec1-in1">
+            	<p class="hdng1 p3-sec1"><span class="span1">Introducing Healthy Habits</span> Gluco Maxum </p>
+                
+                <div class="hdngbrdrdiv hdngbrdrdiv-sec1"><img src="images/shp-hdngbrdr.png" class="shp-hdngbrdr shp1-hdngbrdr" width="33" height="31"></div>
+                
+                <p class="p4-sec1"><b>Healthy Habits Gluco Maxum</b> is a never before seen revolutionary formula to manage blood sugar and blood pressure levels better than any other product in the marketplace. Simply put, you will never see another product like this out there.<br></br>
+
+We’ve sourced the most rare 100% natural ingredients that have been scientifically PROVEN to manage high blood pressure and promote overall healthy blood levels, and combined them into a breakthrough formula that is now going viral.</p>
+
+				<p class="p5-sec1"><span>Triple Action Formula</span> <br>For Rapid Action & Results</p>
+                
+                <div class="points2-sec1">
+                    <ul>
+                        <li>Regulates Blood Pressure</li>
+                        <li>Manages Blood Sugar Levels</li>
+                        <li>Reduces Excess Weight & Obesity</li>
+                    </ul>
+                </div>
+                <img src="images/prod-bnr.png" class="prod-sec1" style="right: -190px;">
+                <!-- <img src="images/prod1bbg.png" class="prod-sec1"> -->
+                <img src="images/seal.png" class="prod-sec1-seal" style="bottom: -33px;right: -190px;">
+                <img src="images/shp1-sec1.png" class="shp1-sec1">
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!--========cta========-->
+<div class="cta">
+	<div class="container">
+    	<div class="cta-in">
+        	<div class="cta-lft">
+            	<p class="p1-cta"><span>Are You Ready</span> To Restore Your Health?</p>
+                <p class="p2-cta">Feel the difference <b>Gluco Maxum</b> makes!</p>
+            </div>
+            <a href="javascript:bookmarkscroll.scrollTo('formid')"><img src="images/btn-ordr.png" class="btn-ordr-cta pulse" width="280" height="65"></a>
+        </div>
+    </div>
+</div>
+
+<!--========section2========-->
+<div class="section2">
+	<div class="container">
+    	<div class="sec2-in">
+        	<p class="hdng1 p1-sec2"><span class="span1">Benefits of Healthy Habits</span> <br>Gluco Maxum</p>
+            <div class="hdngbrdrdiv hdngbrdrdiv-sec2"><img src="images/shp-hdngbrdr.png" class="shp-hdngbrdr shp2-hdngbrdr"  width="33" height="31"></div>
+            
+            <p class="p2-sec2">When you start taking <b>Gluco Maxum</b> right now, here are some of the incredible benefits you'll start experiencing right away...</p>
+            
+            <div class="points-bnfts">
+                <div class="points-in-bnfts">
+                    <div class="bnfts-lftin">
+                        
+                        <p class="p3-sec2"><img src="images/ic1-sec2.png" class="ic1-sec2"  width="63" height="56">Reduces <span>Blood Pressure</span></p>
+                        <p class="p4-sec2"><b>Gluco Maxum</b> uses an <br>exclusive blend of the world’s most exclusive ingredients that are clinically proven to lower high blood pressure and reduce the risk of <br>heart disease.</p>
+                    </div>
+                    
+                    <div class="bnfts-rgtin">
+                        
+                        <p class="p3-sec2"><img src="images/ic4-sec2.png" class="ic2-sec2" width="63" height="57">Increase <span>Good Cholesterol</span></p>
+                        <p class="p4-sec2">In order keep your blood levels healthy and sustain, we made sure to include important ingredients that promote good cholesterol (HDL Cholesterol) so you can constantly keep your blood pressure levels in a healthy state.</p>
+                    </div>
+                </div>
+                <div class="points-in-bnfts mrgn1-sec2">
+                    
+                    <div class="bnfts-lftin">
+                        
+                        <p class="p3-sec2"><img src="images/ic2-sec2.png" class="ic1-sec2"  width="63" height="56">Regulates <span>Blood Sugar</span></p>
+                        <p class="p4-sec2"><b>Gluco Maxum</b> is by far the <br>absolute best formula for controlling blood sugar and reducing the risk of Type 2 Diabetes better than anything else in the market <br>utilizing the specific combination of ingredients and herbs inside this cutting edge formula.
+    </p>
+                    </div>
+                    <div class="bnfts-rgtin">
+                        
+                        <p class="p3-sec2"><img src="images/ic5-sec2.png" class="ic2-sec2"  width="63" height="57">Reverses <span>Insulin Resistance</span></p>
+                        <p class="p4-sec2">The main cause of Type 2 Diabetes is <br>becoming insulin resistance. Gluco Maxum<br>combats insulin resistance in a way<br> no other product has done in the industry.</p>
+                    </div>
+                </div>
+                    
+                <div class="points-in-bnfts">    
+                    <div class="bnfts-lftin">
+                        
+                        <p class="p3-sec2"><img src="images/ic3-sec2.png" class="ic1-sec2" width="63" height="57">Lowers <span>Bad Cholesterol</span></p>
+                        <p class="p4-sec2">The clinically proven natural ingredients inside <b>Gluco Maxum</b> have been shown to lower bad cholesterol (LDL cholesterol) without the nasty side effects you see with statins.</p>
+                    </div>
+                    <div class="bnfts-rgtin">
+                        
+                        <p class="p3-sec2"><img src="images/ic6-sec2.png" class="ic2-sec2" width="63" height="57">Supports <span>Weight Loss</span></p>
+                        <p class="p4-sec2">On top of the blood health benefits of <b>Gluco Maxum,</b> it also promotes healthy weight loss by boosting your natural fat burning metabolism so you can be confident that you’ll live a longer healthier life without weight issues.</p>
+                    </div>   
+                </div>
+                <img src="images/prod2.png" class="prod-sec2">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--========cta========-->
+<div class="cta">
+	<div class="container">
+    	<div class="cta-in">
+        	<div class="cta-lft">
+            	<p class="p1-cta"><span>Are You Ready</span> To Restore Your Health?</p>
+                <p class="p2-cta">Feel the difference <b>Gluco Maxum</b> makes!</p>
+            </div>
+            <a href="javascript:bookmarkscroll.scrollTo('formid')"><img src="images/btn-ordr.png" class="btn-ordr-cta pulse" width="280" height="65"></a>
+        </div>
+    </div>
+</div>
+
+<!--=======section3=========-->
+<div class="section3">
+	<div class="container">
+    	<div class="sec2-in">
+        	<p class="hdng1 p1-sec3"><span class="span1">Powerful Ingredients of<br>Healthy Habits</span> Gluco Maxum </p>
+            <div class="hdngbrdrdiv hdngbrdrdiv-sec2"><img src="images/shp-hdngbrdr.png" class="shp-hdngbrdr shp2-hdngbrdr" width="33" height="31"></div>
+            
+            <p class="p2-sec3">Here are some of the cutting edge ingredients inside <strong>Gluco Maxum</strong><br>that are clinically proven to provide results!</p>
+            
+            <div class="points-sec3">
+            	<img src="images/points-img-sec3.png" class="points-img-sec3" width="1007" height="333">
+            	<p class="p3-sec3 po1-sec3"><span class="span1"><span>Ceylon</span> Cinnamon</span>Shown to have numerous health benefits including the ability to dramatically reduce blood sugar.</p>
+                <p class="p3-sec3 po2-sec3"><span class="span1"><span>Banaba </span>Leaf</span>Clinically proven to reduce blood glucose levels by up to 30%.</p>
+                <p class="p3-sec3 po3-sec3 padd1-sec3"><span class="span1"><span>Thiamine</span></span>Promotes a healthy metabolism of fats, proteins, and most importantly – carbohydrates.</p>
+                <p class="p3-sec3 po4-sec3 padd2-sec3"><span class="span1"><span>Chromium</span></span>Shown to increase insulin sensitivity by up to 17%, promoting healthy blood glucose levels.</p>
+                <p class="p3-sec3 po5-sec3"><span class="span1"><span>Zinc</span></span>Shown to promote a balanced insulin response.</p>  
+            </div>
+            <div class="clearall"></div>
+            <!--<div class="ingrdiv-sec3">
+            	<img src="images/ingr-sec3.png" class="ingr-sec3">
+                <p class="p4-sec3"><span>Cinnamon</span> Bark Powder</p>
+                <img src="images/brdr-ingr-sec3.png" class="brdr-ingr-sec3">
+                <div class="clearall"></div>
+                <p class="p5-sec3">Controls insulin levels and helps with insulin resistance</p>  
+            </div>-->
+            <p class="p6-sec3"><span class="span1"><span>100%</span> Made from</span><span class="span2">All Natural</span><span class="span3">Ingredients</span></p> 
+        </div>
+    </div>
+</div>
+
+<!--========cta========-->
+<div class="cta">
+	<div class="container">
+    	<div class="cta-in">
+        	<div class="cta-lft">
+            	<p class="p1-cta"><span>Are You Ready</span> To Restore Your Health?</p>
+                <p class="p2-cta">Feel the difference <b>Gluco Maxum</b> makes!</p>
+            </div>
+            <a href="javascript:bookmarkscroll.scrollTo('formid')"><img src="images/btn-ordr.png" class="btn-ordr-cta pulse" width="280" height="65"></a>
+        </div>
+    </div>
+</div>
+
+<!--=======section4=========-->
+<div class="section4">
+	<div class="container">
+    	<div class="sec4-in">
+        	<p class="hdng1 p1-sec4"><span class="span1">Real People . Real Results .</span><br>Gluco Maxum </p>
+            <div class="hdngbrdrdiv hdngbrdrdiv-sec2"><img src="images/shp-hdngbrdr.png" class="shp-hdngbrdr shp2-hdngbrdr" width="33" height="31"></div>
+            
+            <p class="p2-sec4">Here’s what everyone else is saying about the incredible results of <b>Gluco Maxum</b></p>
+            <div class="testi-div">
+            	<div class="testi-in-div">
+                	<p class="p3-sec4"><img src="images/img1-testi.png" class="img-testi" width="120" height="120"><span>This is amazing!</span></p>
+                    <img src="images/shp-testi.png" class="shp-testi" width="26" height="12">
+                    <p class="p4-sec4">“While I've only been using it for 2 weeks my fasting blood sugars have dropped from 130-145 down to 108 - 80!!! This is amazing. Can't wait to see the results after taking it for a few months.”</p>
+                    <p class="p5-sec4"><span class="span1"><span class="span2">Sharon Thoele</span></span><img src="images/stars-testi.png" class="stars-testi" width="102" height="18"></p>
+                </div>
+                
+                <div class="testi-in-div mrgn1-sec4">
+                	<p class="p3-sec4"><img src="images/img2-testi.png" class="img-testi" width="120" height="120"><span>My fiancé and I are so happy.</span></p>
+                    
+                    <img src="images/shp-testi.png" class="shp-testi" width="26" height="12">
+                    <p class="p4-sec4">“I bought this for my fiancé who is diabetic and has very high sugar readings and since taking <strong>Gluco Maxum</strong> her numbers have come way down.”</p>
+                    <p class="p5-sec4"><span class="span1"><span class="span2">Jack Cretney</span></span><img src="images/stars-testi.png" class="stars-testi" width="102" height="18"></p> 
+                </div>
+                
+                <div class="testi-in-div">
+                	<p class="p3-sec4"><img src="images/img3-testi.png" class="img-testi" width="120" height="120"><span>All natural solution for high blood sugar.</span></p>
+                    <img src="images/shp-testi.png" class="shp-testi" width="26" height="12">
+                    <p class="p4-sec4">“Amazing! Doing for blood sugar just as advertised. Have cut down on insulin and have better control of
+diabetes. Will continue using. Only taken for 1 month. Have reordered additional bottles.”</p>
+                    <p class="p5-sec4"><span class="span1"><span class="span2">Janice Malizia</span></span><img src="images/stars-testi.png" class="stars-testi" width="102" height="18"></p>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div>
+
+<!--========cta========-->
+<div class="cta">
+	<div class="container">
+    	<div class="cta-in">
+        	<div class="cta-lft">
+            	<p class="p1-cta"><span>Are You Ready</span> To Restore Your Health?</p>
+                <p class="p2-cta">Feel the difference <b>Gluco Maxum</b> makes!</p>
+            </div>
+            <a href="javascript:bookmarkscroll.scrollTo('formid')"><img src="images/btn-ordr.png" class="btn-ordr-cta pulse" width="280" height="65"></a>
+        </div>
+    </div>
+</div>
+
+<!--========section5========-->
+<div class="section5">
+	<div class="container">
+    	<div class="sec5-in">
+        	<img src="images/logo.png" class="logo-sec5" width="240" height="73">
+        	<img src="images/20-years-logo.webp" alt="celebrating" class='clbrt-logo' style="margin-top: 50px" width="95" height="76">   
+            <img src="images/p1img-bnr.png" class="p1img-sec5" width="517" height="111">
+            <p class="p2-sec5">Safely & Naturally</p>
+            
+            <p class="p3-sec5">Melt Away Excess Pounds, Fast</p>
+            
+            <p class="p4-bnrhm">#1 Formula on the marketplace for managing healthy blood levels.</p>
+
+            <ul class="points-sec5">
+                <li><span>Balances</span> Blood Sugar Levels</li>
+                <li><span>Lowers</span> Bad Cholesterol (LDL)</li>
+                <li><span>Increases</span> Good Cholesterol (HDL)</li>
+                <li><span>Reverses</span> Insulin Resistance</li>
+                <li><span>Regulates</span> Blood Pressure</li>
+            </ul>
+            <a href="javascript:bookmarkscroll.scrollTo('formid')"><img src="images/btn-ordr.png" class="btn-sec5 pulse" width="280" height="65"></a>
+            <img src="images/prod3.png" class="prod-sec5">
+            <img src="images/contactless.png" class="bnrhm-lft-cust2">
+            <img src="images/seals-sec5.png" class="seals-sec5" width="297" height="99">
+        </div>
+   
+        
+    </div>
+</div>
+
+<!--========footer========-->        
+<div class="footer">
+	<div class="container">
+    	<p class="p1-ftr">This product has not been evaluated by the FDA. This product is not intended to diagnose, treat, cure or prevent any disease.
+Results in description and testimonials may not be typical results and individual results may vary.
+This product is intended to be used in conjunction with a healthy diet and regular exercise.
+Consult your physician before starting any diet, exercise program, and taking any diet pill to avoid any health issues.</p>
+    	<ul class="list-ftr">
+            <li><a href="/shared/terms-conditions2.php" class="fancybox">TERMS AND CONDITIONS</a></li>
+            <li><a href="/shared/privacy-policy.php" class="fancybox">PRIVACY POLICY</a></li>
+            <li><a href="/shared/customer-service.php" class="fancybox">CONTACT US</a></li>
+            <li> <a href="/shared/guarantee1.php" class="fancybox">365 Day Satisfaction Guarantee</a></li>
+        </ul>
+        
+        <p class="p2-ftr"><script>document.write(new Date().getFullYear())</script> &copy; Healthy Habits</p>
+
+    </div>
+</div>
+
+
+
+  <?php include_once 'includes/popups.php'; ?>
+  <?php include_once 'includes/footer.php'; ?>
+  
+<script type="text/javascript" src="./js/bookmarkscroll.js"></script>
+<script type="text/javascript" src="./js/flipclock.js"></script>
+<script type="text/javascript" src="./js/index.js"></script>
+<script type="text/javascript">
+    var clock = jQuery('.clock').FlipClock(600, {
+        countdown: true
+    });
+</script>
+<script>
+jQuery(function(){   
+/*-------------------animation----------------------*/
+  jQuery("#fades p").hide();
+        function fades($div, cb) {
+        $div.fadeIn(2000, function () {
+        $div.fadeOut(2000, function () {
+            var $next = $div.next();
+            if ($next.length > 0) {
+                fades($next, cb);
+            }
+            else {
+                // The last element has faded away, call the callback
+                cb();
+            }
+        });
+        });
+        }
+        
+        function startFading($firstDiv) {
+        fades($firstDiv, function () {
+        startFading($firstDiv);
+        });
+        }
+    
+    startFading(jQuery("#fades p:first-child"));
+    });
+/*-------------------animation----------------------*/
+</script>
+<script type="text/javascript">
+function createLLProspect(){
+  jQuery.ajax({
+      url:'includes/newprospect.php',
+      type:'POST',
+      data: 'fields_fname=' + jQuery('#fields_fname').val() +
+          '&fields_lname=' + jQuery('#fields_lname').val() +
+          '&fields_address1=' + jQuery('#fields_address1').val() +
+          '&fields_city=' + jQuery('#fields_city').val() +
+          '&fields_state=' + jQuery('#fields_state').val() +
+          '&fields_zip=' + jQuery('#fields_zip').val() +
+          '&fields_email=' + jQuery('#fields_email').val() +
+          '&fields_phone=' + jQuery('#fields_phone').val() +
+          '&campaign_id=' + jQuery('#campaign_id').val() +
+          '&AFID=' + jQuery('#AFID').val() +
+          '&SID=' + jQuery('#SID').val() +
+          '&AFFID=' + jQuery('#AFFID').val() +
+          '&C1=' + jQuery('#C1').val() +
+          '&C2=' + jQuery('#C2').val() +
+          '&C3=' + jQuery('#C3').val()
+    });
+}
+
+  jQuery(document).ready(function(){
+    jQuery('#fields_phone').mask('(999)999-9999');
+    jQuery('#fields_zip').mask('99999')
+    jQuery('#fields_zip').blur(function(){
+      createLLProspect();
+    });
+    jQuery('#fields_email').change(function(){
+      jQuery.ajax('includes/prospect_list.php?name=' + jQuery('#fields_fname').val() + ' ' + jQuery('#fields_lname').val() + '&email=' + jQuery('#fields_email').val());
+    });
+    var timeout;
+    var delay = 1000;
+
+    jQuery(function() {
+
+      var menu = jQuery(".address-menu");
+      var input = jQuery("#fields_address1");
+
+      function getSuggestions(search, selected) {
+        jQuery.ajax({
+          url: "https://us-autocomplete-pro.api.smartystreets.com/lookup?",
+          data: {
+            "key": "130866971403638242",
+            "search": search,
+            "selected": (selected ? selected : "")
+          },
+          success: function(data) {
+            if (data.suggestions) {
+              buildMenu(data.suggestions);
+            } else {
+              noSuggestions();
+            }
+          },
+          error: function(error) {
+            return error;
+          }
+        });
+      }
+
+      function getSingleAddressData(address) {
+        jQuery.ajax({
+          url: "https://us-street.api.smartystreets.com/street-address?",
+          data: {
+            "key": "130866971403638242",
+            "street": address[0],
+            "city": address[1],
+            "state": address[2]
+          },
+          success: function(data) {
+            jQuery("#fields_zip").val(data[0].components.zipcode);
+            //jQuery("#data-lat").html(data[0].metadata.latitude);
+            //jQuery("#data-lon").html(data[0].metadata.longitude);
+            //jQuery("#data-county").html(data[0].metadata.county_name);
+            //jQuery("#data-time-zone").html(data[0].metadata.time_zone);
+          },
+          error: function(error) {
+            return error;
+          }
+        });
+      }
+
+      function clearAddressData() {
+        jQuery("#fields_city").val("");
+        jQuery("#fields_state").val("");
+        jQuery("#fields_zip").val("");
+        /*
+        jQuery("#data-lat").empty();
+        jQuery("#data-lon").empty();
+        jQuery("#data-county").empty();
+        jQuery("#data-time-zone").empty();
+        */
+      }
+
+      function noSuggestions() {
+        var menu = jQuery(".address-menu");
+        menu.empty();
+        menu.append("<li class='ui-state-disabled'><div>No Suggestions Found</div></li>");
+        menu.menu("refresh");
+      }
+
+      function buildAddress(suggestion) {
+        var whiteSpace = "";
+        if (suggestion.secondary || suggestion.entries > 1) {
+          if (suggestion.entries > 1) {
+            suggestion.secondary += " (" + suggestion.entries + " more entries)";
+          }
+          whiteSpace = " ";
+        }
+        var address = suggestion.street_line + whiteSpace + suggestion.secondary + " " + suggestion.city + ", " + suggestion.state + " " + suggestion.zipcode;
+        var inputAddress = jQuery("#fields_address1").val();
+        for (var i = 0; i < address.length; i++) {
+          var theLettersMatch = typeof inputAddress[i] == "undefined" || address[i].toLowerCase() !== inputAddress[i].toLowerCase();
+          if (theLettersMatch) {
+            address = [address.slice(0, i), "<b>", address.slice(i)].join("");
+            break;
+          }
+        }
+        return address;
+      }
+
+      function buildMenu(suggestions) {
+        var menu = jQuery(".address-menu");
+        menu.empty();
+        suggestions.map(function(suggestion) {
+          var caret = (suggestion.entries > 1 ? "<span class=\"ui-menu-icon ui-icon ui-icon-caret-1-e\"></span>" : "");
+          menu.append("<li><div data-address='" +
+            suggestion.street_line + (suggestion.secondary ? " " + suggestion.secondary : "") + ";" +
+            suggestion.city + ";" +
+            suggestion.state + ";" + 
+            suggestion.zipcode + "'>" +
+            caret +
+            buildAddress(suggestion) + "</b></div></li>");
+        });
+        menu.menu("refresh");
+      }
+
+      jQuery(".address-menu").menu({
+        select: function(event, ui) {
+          var text = ui.item[0].innerText;
+          var address = ui.item[0].childNodes[0].dataset.address.split(";");
+          var searchForMoreEntriesText = new RegExp(/(?:\ more\ entries\))/);
+          input.val(address[0]);
+          jQuery("#fields_city").val(address[1]);
+          jQuery("#fields_state").val(address[2]);
+          jQuery("#fields_zip").val(address[3]);
+          console.log(address);
+          if (text.search(searchForMoreEntriesText) == "-1") {
+            jQuery(".address-menu").hide();
+            //getSingleAddressData(address);
+          } else {
+            jQuery("#fields_address1").val(address[0] + " ");
+            var selected = text.replace(" more entries", "");
+            selected = selected.replace(",", "");
+            getSuggestions(address[0], selected);
+          }
+        }
+      });
+
+      jQuery("#fields_address1").keyup(function(event) {
+        if (timeout) {
+            clearTimeout(timeout);
+        }
+        timeout = setTimeout(function() {
+            if (input.val().length > 0 || input.val() === "") clearAddressData();
+            if (event.key === "ArrowDown") {
+              menu.focus();
+              menu.menu("focus", null, menu.menu().find(".ui-menu-item"));
+            } else {
+              var textInput = input.val();
+              if (textInput) {
+                menu.show();
+                getSuggestions(textInput);
+              } else {
+                menu.hide();
+              }
+            }
+        }, delay);
+      });
+
+      jQuery(".address-menu").css("width", (jQuery("#fields_address1").width() + 24) + "px")
+
+    });
+  });
+</script>
+<!-- Provely Tracking Script -->
+<script>(function(w,n) { 
+if (typeof(w[n]) == 'undefined'){ob=n+'Obj';w[ob]=[];w[n]=function(){w[ob].push(arguments);}; 
+d=document.createElement('script');d.source = 'text/javascript';d.async=1; 
+d.src='https://s3.amazonaws.com/provely-public/w/provely-2.0.js';x=document.getElementsByTagName('script')[0];x.parentNode.insertBefore(d,x);} 
+})(window, 'provelys', ''); 
+provelys('config', 'baseUrl', 'https://app.provely.io'); 
+provelys('data', 'campaignId', '33904'); 
+provelys('config', 'widget', 1); 
+</script> 
+<!-- Provely Tracking Script -->
+<script src="./assets/js/app.min.js"></script>
+<div class="modal softModal">
+    <div class="modal-inner soft-modal-inner">
+        <a data-modal-close>&times;</a>
+        <div class="modal-content soft-modal-content"></div>
+    </div>
+</div>
+
+<script>
+    var softModal = new VanillaModal.default( {
+        modal: ".softModal",
+        modalInner: ".soft-modal-inner",
+        modalContent: ".soft-modal-content"
+    } );
+</script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+
+
+<div id="vmodal" style="display:none"></div>
+
+<div id="vmodal-submitting" style="display:none">
+    <div class='vmodal-custom-content'>
+        <div style='text-align: center;'>            
+            <div style='margin: 20px 0;'><span class='submitting-text'>Submitting Your Information</span><span class='dots'></span></div>  
+            
+            <div><img src='./assets/images/secure.png' width='400'></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

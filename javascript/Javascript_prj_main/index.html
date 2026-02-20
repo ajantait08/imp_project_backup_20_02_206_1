@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+    .list-group .list-group-item {
+    height: 50px;
+    width: 50px;
+    border-radius : 100px;
+    border: 2px solid #000;
+    }
+
+    .imagevariant{
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-direction: row;
+    }
+    #item1 {
+    background-color: #ffffff !important;
+    }
+
+    #item2 {
+        background-color: #000000 !important;
+    }
+
+    #item3 {
+        background-color: #a19f9f !important;
+    }
+
+    #item4 {
+        background-color: #c58d8d !important;
+    }
+    </style>
+    
+    <div class="product-page">
+    <div class="product-image">
+      <img src="images/mainImage.png" alt="Product Image" />
+      <div class="imagevariant">
+        <img src="images/image1.png" alt="">
+        <img src="images/image2.png" alt="">
+        <img src="images/image3.png" alt="">
+        <img src="images/image1.png" alt="">
+        <img src="images/image2.png" alt="">
+        <img src="images/image3.png" alt="">
+      </div>
+    </div>
+    <div class="product-options">
+      <div class="option-group list-group" style="display:flex;flex-direction:row;gap:10px;">
+        <div><button class="option list-group-item" id="item1"></button>White</div>
+        <div><button class="option list-group-item" id="item2"></button>Black</div>
+        <div><button class="option list-group-item" id="item3"></button>Grey</div>
+        <div><button class="option list-group-item" id="item4"></button>Pink</div>
+      </div> 
+      
+      <div class="option-group">
+        <h3>SELECT SIZE:</h3>
+        <div class="size-options">
+          <button class="option">Standard<br><span>51 × 66 cm</span></button>
+          <button class="option">Queen<br><span>51 × 76 cm</span></button>
+          <button class="option">King<br><span>51 × 92 cm</span></button>
+        </div>
+      </div>
+  
+      <div class="option-group">
+        <h3>SELECT PACKAGE:</h3>
+        <div class="package-options">
+          <div class="package">
+            <img src="pack1.png" alt="">
+            <p><strong>Buy 4 Lux Silk’s</strong><br>4× Standard Lux Silk</p>
+            <p>$69.95 <small>/each</small></p>
+            <p class="old-price">Orig: $155.90</p>
+            <p class="total">Total: $279.80</p>
+            <span class="badge">Best Seller</span>
+          </div>
+          <div class="package">
+            <img src="pack1.png" alt="">
+            <p><strong>Buy 4 Lux Silk’s</strong><br>4× Standard Lux Silk</p>
+            <p>$69.95 <small>/each</small></p>
+            <p class="old-price">Orig: $155.90</p>
+            <p class="total">Total: $279.80</p>
+            <span class="badge">Best Seller</span>
+          </div>
+          <div class="package">
+            <img src="pack1.png" alt="">
+            <p><strong>Buy 4 Lux Silk’s</strong><br>4× Standard Lux Silk</p>
+            <p>$69.95 <small>/each</small></p>
+            <p class="old-price">Orig: $155.90</p>
+            <p class="total">Total: $279.80</p>
+            <span class="badge">Best Seller</span>
+          </div>
+          <!-- Add 2x and 1x versions -->
+        </div>
+      </div>
+  
+      <button class="buy-now">Buy Now</button>
+      <div class="shipping-note">
+        <span>🚚 Free shipping on all orders today!</span>
+      </div>
+    </div>
+  </div>
+   <script src="script.js"></script>
+</body>
+</html>
+  

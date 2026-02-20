@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+.list-group .list-group-item {
+    height: 50px;
+    width: 50px;
+    border-radius : 100px;
+    border: 5px solid #000;
+}
+
+ #item1 {
+    background-color: #ffffff !important;
+}
+
+ #item2 {
+    background-color: #000000 !important;
+}
+
+ #item3 {
+    background-color: #a19f9f !important;
+}
+
+ #item4 {
+    background-color: #c58d8d !important;
+}
+
+</style> 
+<div class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="mainImage">
+        <img src="images/mainImage.png" alt="">
+      </div>
+      <div class="imagevariant">
+        <img src="images/image1.png" alt="">
+        <img src="images/image2.png" alt="">
+        <img src="images/image3.png" alt="">
+        <img src="images/image1.png" alt="">
+        <img src="images/image2.png" alt="">
+        <img src="images/image3.png" alt="">
+      </div>
+    </div>
+    <div class="col-md-6">
+        <div class="list-group colorSelector" style="display:flex;flex-direction:row;gap:10px;">
+            <div><a href="#" class="list-group-item" id="item1"></a>White</div>
+            <div><a href="#" class="list-group-item" id="item2"></a>Black</div>
+            <div><a href="#" class="list-group-item" id="item3"></a>Grey</div>
+            <div><a href="#" class="list-group-item" id="item4"></a>Pink</div>
+          </div>
+
+          <div class="list-group colorSelector" style="display:flex;flex-direction:row;gap:10px;">
+            <div><a href="#" class="list-group-item" id="item1"></a>White</div>
+            <div><a href="#" class="list-group-item" id="item2"></a>Black</div>
+            <div><a href="#" class="list-group-item" id="item3"></a>Grey</div>
+            <div><a href="#" class="list-group-item" id="item4"></a>Pink</div>
+          </div>
+
+    </div>
+  </div>
+
+  
+</div>
+
+</body>
+</html>

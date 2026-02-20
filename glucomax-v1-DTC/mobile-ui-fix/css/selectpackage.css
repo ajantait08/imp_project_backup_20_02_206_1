@@ -1,0 +1,320 @@
+@charset "utf-8";
+/* CSS Document */
+body{
+	padding:0;
+	margin:0;
+	font-family: 'Open Sans', sans-serif;
+}
+.container{
+	width:640px;
+	margin:0 auto;
+	padding:0;
+}
+.select-box1, .select-box2,
+.select-box3, .select-box4 {
+	background:url(../images/select-box1.png) center top no-repeat;
+	width:95.31%;
+	height:611px;
+	margin:2% auto;
+	display:block;
+	position:relative;
+}
+.select-box2{
+	background:url(../images/select-box2.png) center top no-repeat;
+}
+.select-box3{
+	background:url(../images/select-box3.png) center top no-repeat;
+}
+.select-box4 {
+	background:url(../images/select-box4.png) center top no-repeat;
+}
+.box-heading, .box-heading-up{
+	font-size:27px;
+	line-height:30px;
+	color:#ffffff;
+	text-align:left;
+	text-transform:uppercase;
+	font-weight:bold;
+	padding:14px 0 0 20px;
+	margin:0;
+}
+.box-heading span, .box-heading-up span{
+	color:#fbec02;
+}
+.select-save, .select-save2{
+	background:url(../images/select-save.png) center top no-repeat;
+	width:96px;
+	height:96px;
+	display:block;
+	position:absolute;
+	top:107px;
+	right:30px;
+}
+.select-save2{
+	top:173px;
+	right:193px;
+}
+.save-txt{
+	font-size:12px;
+	line-height:18px;
+	color:#000000;
+	text-align:center;
+	text-transform:uppercase;
+	font-weight:bold;
+	margin:0;
+	padding:30px 0 0 0;
+}
+.save-txt span{
+	font-size:20px;
+	text-shadow:1px 1px #fff;
+}
+.select-txt, .select-price{
+	font-size:33px;
+	line-height:38px;
+	color:#a5e104;
+	text-align:center;
+	font-weight:bold;
+	padding:276px 0 0 0;
+	margin:0;
+}
+.select-txt span{
+	color:#1a1a1a;
+}
+.select-price{
+	font-size:60px;
+	line-height:43px;
+	padding:7px 0 0 0;
+}
+.select-price span{
+	color:#ffffff;
+	font-size:24px;
+}
+.select-btn{
+	margin:0 auto;
+	display:block;
+}
+.security{
+	width:98.59%;
+	height:104px;
+	margin:2% auto 0 auto;
+	display:block;
+	border-bottom:2px solid #d7dbdd;
+}
+.footer{
+	height:85px;
+	background:#fff;
+}
+.ftrtxt{
+	padding:15px 0 1% 0;
+	text-align:center;
+    font-size:14px;
+    line-height:20px;
+    color:#717170;
+	margin:0;
+}
+.ftrtxt a, .ftrtxt a:hover{
+    text-decoration:none;
+    color:#3e3e3e;
+	text-transform:uppercase;
+}
+/* -------------end swlwct package-------------- */
+
+/* ============= start upsell1 page ================ */
+/*.upsell1-box1, .upsell2-box1{
+	background:url(../images/upsell-1.jpg) center top no-repeat;
+	width:94.37%;
+	height:336px;
+	margin:2% auto;
+	display:block;
+	position:relative;
+}*/
+.upsell-box {
+	width:94.37%;
+	height:336px;
+	margin:2% auto;
+	display:block;
+	position:relative;
+}
+.upsell-1a {
+	background:url(../images/upsell-1a.jpg) center top no-repeat;
+}
+.upsell-1b {
+	background:url(../images/upsell-1b.jpg) center top no-repeat;
+}
+.upsell-1c {
+	background:url(../images/upsell-1c.jpg) center top no-repeat;
+}
+.upsell-2a {
+	background:url(../images/upsell-2a.jpg) center top no-repeat;
+}
+.upsell-2b {
+	background:url(../images/upsell-2b.jpg) center top no-repeat;
+}
+.upsell-2c {
+	background:url(../images/upsell-2c.jpg) center top no-repeat;
+}
+.upsell-3a {
+	background:url(../images/upsell-3a.jpg) center top no-repeat;
+}
+.upsell-3b {
+	background:url(../images/upsell-3b.jpg) center top no-repeat;
+}
+.upsell-4a {
+	background:url(../images/upsell-4a.jpg) center top no-repeat;
+}
+.upsell-4b {
+	background:url(../images/upsell-4b.jpg) center top no-repeat;
+}
+.upsell-4c {
+	background:url(../images/upsell-4c.jpg) center top no-repeat;
+}
+.upsell-5a {
+	background:url(../images/upsell-5a.jpg) center top no-repeat;
+}
+.upsell-5b {
+	background:url(../images/upsell-5b.jpg) center top no-repeat;
+}
+.upsell-5c {
+	background:url(../images/upsell-5c.jpg) center top no-repeat;
+}
+.box-heading-up{
+	padding:12px 0 0 24px;
+}
+.upsell-price{
+	height:155px;
+	margin:0;
+	padding:0;
+}
+.up-txt, .up-txt2{
+	position:absolute;
+	font-family:Arial, Helvetica, sans-serif;
+	color:#ffffff;
+	font-size:18px;
+	line-height:22px;
+	text-align:center;
+	top:90px;
+	right:38px;
+}
+.up-txt2{
+	top:116px;
+	right: 23px;
+	font-size: 16px;
+}
+.up-txt2 span{
+	font-size:40px;
+	line-height:40px;
+	text-shadow:2px 2px #cc780b;
+	font-weight:bolder;
+}
+.slashed::before{
+   position:absolute;
+  transform:rotate(-7deg) translateY(-50%);
+  top:43.5%;
+  left:64%;
+  display:block;
+  content:'';
+  background:#ff0000;
+  width:41%;
+  height:7.8%;
+  opacity:100;
+ }
+ul.left, ul.right, ul.up2left, ul.up2right{
+	float:left;
+	display:inline-block;
+	width:43%;
+	margin:50px auto 0 30px;
+	padding:0;
+	height:76px;
+}
+ul.left li, ul.right li, ul.up2left li, ul.up2right li{
+	background:url(../images/up-tik.png) left 8px no-repeat;
+	list-style:none;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:16px;
+	line-height:32px;
+	color:#172c0b;
+	text-align:left;
+	text-transform:uppercase;
+	font-weight:bold;
+	margin:0;
+	padding:0 0 0 32px;
+}
+.thanks{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:20px;
+	line-height:24px;
+	color:black;
+	text-align:center;
+	margin:0;
+	padding:20px 0 40px 0;
+	height:25px;
+}
+.thanks a, .thanks a:hover{
+	text-decoration:underline;
+	color:black;
+}
+
+.up-btn{
+	margin:4% auto;
+	display:block;
+ }
+/* ============== end upsell1 page ================== */
+
+/* ==================== start upsell2 page ================= */
+.up2hding{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:40px;
+	color:#1369c0;
+	line-height:40px;
+	text-align: center;
+	text-transform:uppercase;
+	font-weight:bold;
+	margin:0 auto;
+	padding:30px 0 14px 0;
+	border-bottom:2px solid #83add7;
+	height:90px;
+}
+.offer{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:21px;
+	color:#263c52;
+	line-height:26px;
+	text-align:left;
+	margin:0 auto;
+	padding:20px 0 20px 18px;
+	height:30px;
+}
+.offer span{
+	color:#ff0404;
+	text-transform:uppercase;
+	font-weight:bold;
+}
+/*.upsell2-box1{
+	background:url(../images/upsell-2.png) center top no-repeat;
+}*/
+ul.up2left li, ul.up2right li{
+	background:url(../images/up2-tik.png) left 8px no-repeat;
+	text-transform:uppercase;
+	font-size: 15px;
+}
+
+ul.up2left {
+	width: 48%;
+}
+
+ul.up2right {
+	width: 42%;
+}
+
+span.shipping-price {
+	font-size: 12px;
+	font-weight: normal;
+	text-shadow: none;
+}
+
+span.shipping-price span {
+	font-size: 12px;
+	font-weight: normal;
+}
+
+/* ==================== end upsell2 page ======================= */

@@ -1,0 +1,79 @@
+.pop-content {
+	position:fixed;
+	width:100%;
+	top:0;
+	bottom:0;
+	background:rgba(0,0,0,0.7);
+	z-index:99;
+	display:none;
+}
+.popBox {
+	margin:0 auto;
+	display:block;
+	width:710px;
+	background:url(../images/popup-new/popup-bg.png) center top no-repeat #fff;
+	position:relative;
+	margin-top:100px;
+	border:4px dashed #8d181b;
+	padding:4px;
+	text-align:center;
+	background-size:cover;
+}
+.pop-timer {
+	float:left;
+	width:100%;
+	background:#ff0000;
+	color:#fff;
+    text-transform: uppercase;
+	font-weight:700;
+	letter-spacing:1px;
+	padding:4px 0;
+	text-align:center;
+	font-size:28px;
+}
+.pop-timer img {
+	display:inline-block;
+	vertical-align:top;
+	margin-top:4px;
+}
+.pop-img {
+	display:inline-block;
+	vertical-align:middle;
+	max-width:100%;
+	margin-top:10px;
+}
+.pop-close {
+	display:inline-block;
+	vertical-align:middle;
+	margin-left:200px;
+	color:#3a3a3a;
+	font-size:16px;
+	font-family:Arial, Helvetica, sans-serif;
+	cursor:pointer;
+	margin-bottom:10px;
+	margin-top:-30px;
+}
+.pop-close img {
+	display:inline-block;
+	vertical-align:middle;
+	margin-top:-5px;
+}
+.for-m { display:none; }
+
+.pop-content button {
+    background: none;
+    border: none;
+}
+
+.pop-content button:focus {
+    outline: none;
+}
+
+@media (max-width: 750px) {
+    .popBox{width:96%; border-width:2px;}
+    .pop-close{margin-left:0; margin-top:10px; font-size:14px;}
+    .pop-close img{width:15px;}
+    .for-m{display:block;}
+    .pop-timer{font-size:20px; line-height:26px;}
+    .pop-timer img{width:24px; margin-top:0;}
+}

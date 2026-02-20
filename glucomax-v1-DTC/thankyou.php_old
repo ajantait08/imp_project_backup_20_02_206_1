@@ -1,0 +1,515 @@
+<?php
+session_start();
+?>
+<?php include 'includes/header.php'; ?>
+<?php 
+
+include $_SERVER['DOCUMENT_ROOT'] . '/autoload.php';
+if (isset($_SESSION['upsell_products']))
+{
+	$upsell = $_SESSION['upsell_products'];
+}
+else
+{
+	$result = M1Transaction::processChargesUpsell($_SESSION['gtm_conversion_main_orderid']);
+	$upsell = $result;
+
+	$_SESSION['upsell_products'] = $upsell;
+}
+$product_ids = array();
+foreach($_SESSION['products'] as $product)
+{
+	$product_ids[] = $product['id'];
+}
+$sticky_products = getM1Products($product_ids);
+for($product_index =0; $product_index < count($_SESSION['products']); $product_index++)
+{
+	for($index =0; $index < count($sticky_products->data->offers); $index++)
+	{
+		if ($_SESSION['products'][$product_index]['id'] == $sticky_products->data->offers[$index]->id)
+		{
+			$_SESSION['products'][$product_index]['name'] = $sticky_products->data->offers[$index]->offer_name;
+		}
+	}
+
+}
+?>
+	<link rel="stylesheet" type="text/css" href="css/main.css" />
+  <link rel="stylesheet" type="text/css" href="css/order.css" />
+<!--  ------------------------------------------------------------------------------------GTM,VWO and HasOffers Tracking Section -----------------------------------------------------------------------------------------------  -->
+<?php
+	$mystep=13;
+?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared/vwo.php'; ?>
+<?php
+if(!isset($_SESSION['PAGE_VARIABLES_SET'])){
+	$_SESSION['PAGE_VARIABLES_SET'] = $mystep+1;
+}
+if($_SESSION['PAGE_VARIABLES_SET'] == $mystep+1){
+	if("Thankyou" == $_SESSION['PAGE_PRODUCT_NAME']){
+	$_SESSION['PAGE_STAGE_NO'] = $_SESSION['PAGE_STAGE_NO'] + 1;
+	}
+	else{
+		$_SESSION['PAGE_STEP_NO'] = $_SESSION['PAGE_STEP_NO'] + 1;
+		$_SESSION['PAGE_STAGE_NO'] = 1;
+		$_SESSION['PAGE_PRODUCT_NAME']="Thankyou";
+	}
+	$_SESSION['PAGE_VARIABLES_SET'] = 14;
+}
+?>
+<!--tracked information in gtm-->
+<?php if(isset($_SESSION['gtm_conversion_step'.$mystep.'_orderid']) && isset($_SESSION['gtm_conversion_step'.$mystep.'_total']) && ($_SESSION['gtm_conversion_step'.$mystep.'_tracked'] == 0 )): ?>
+	<!-- Ecommerce Tracking -->
+	  <script type="text/javascript">
+		  dataLayer=[{
+			  'transactionId': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_orderid']; ?>',
+			   'transactionTotal': '<?php if($_SESSION ["sisPurchased"] == "yes" && $_SESSION['gtm_conversion_safe_tracked']==false){echo $_SESSION['gtm_conversion_step'.$mystep.'_total']+ $_SESSION['gtm_conversion_safe_total'];}else{echo $_SESSION['gtm_conversion_step'.$mystep.'_total'];} ?>',
+			   'transactionProducts': [{
+							'name': '<?php echo constant('STEP'.$mystep.'_PRODUCT_NAME') ; ?>',
+							'sku': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_product_id']; ?>',
+							'category': '<?php echo STEP1_PRODUCT_NAME ; ?>',
+							'price': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_total']; ?>',
+							'quantity': '1'
+				   }],
+			   'transactionCampaign': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_campaign_id']; ?>',
+			   'funnel': '<?php echo FUNNEL ; ?>',
+			   'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+			   'previousFunnelStep': 'STEP <?php echo $_SESSION['PREVIOUS_PAGE_STEP'] ; ?>',
+			   'currentFunnelStep' :'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO']."Thankyou") ; ?>',
+			   'previousAction': 'Purchased',
+			   'userID': '<?php echo $_SESSION['gtm_conversion_customer_id']; ?>'
+		  }];
+	  </script>
+	  <?php $_SESSION['gtm_conversion_step'.$mystep.'_tracked'] = 1; ?>
+	<?php elseif ($_SESSION['gtm_conversion_step'.$mystep.'_tracked'] == 0 ) : ?>
+	<script>
+	 dataLayer=[{
+	   'funnel': '<?php echo FUNNEL ; ?>',
+	   'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+	   'previousFunnelStep': 'STEP <?php echo $_SESSION['PREVIOUS_PAGE_STEP'] ; ?>',
+	   'currentFunnelStep' :'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO']."Thankyou") ; ?>',
+	   'previousAction': 'Declined',
+	   'userID': '<?php echo $_SESSION['gtm_conversion_customer_id']; ?>'
+	 }];
+	</script>
+	<?php $_SESSION['gtm_conversion_step'.$mystep.'_tracked'] = 1; ?>
+		<!-- END: Ecommerce Tracking -->
+<?php endif; ?>
+<?php
+$_SESSION['PREVIOUS_PAGE_STEP']=$_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO']."Thankyou";		
+?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared/gtm.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared/analytics.php'; ?>
+</head>
+<body>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared/gtm_noscript.php'; ?>
+<?php 
+if(!isset($_SESSION['postback_conversion_step'.$mystep.'_tracked'])){
+	$_SESSION['postback_conversion_step'.$mystep.'_tracked'] = 0;
+}
+if(!empty($_SESSION['gtm_conversion_step'.$mystep.'_orderid']) && (!empty($_SESSION['gtm_conversion_step'.$mystep.'_total']))){
+	if($_SESSION['postback_conversion_step'.$mystep.'_tracked'] == 0){
+			if (isset($indexArray['iframe']) && ($indexArray['iframe']==1||$indexArray['iframe']=="1")){
+				if("US"==COUNTRY)$hoccode=constant('STEP'.$mystep.'_POSTBACK_HASH_USA_IFRAME');
+				else $hoccode=constant('STEP'.$mystep.'_POSTBACK_HASH_CAN_IFRAME');
+			}
+			elseif (isset($indexArray['iframe']) && ($indexArray['iframe']==0||$indexArray['iframe']=="0")){
+				if("US"==COUNTRY)$hoccode=constant('STEP'.$mystep.'_POSTBACK_HASH_USA');
+				else $hoccode=constant('STEP'.$mystep.'_POSTBACK_HASH_CAN');
+			}
+			else{
+				if("US"==COUNTRY)$hoccode=constant('STEP'.$mystep.'_POSTBACK_HASH_USA');
+				else $hoccode=constant('STEP'.$mystep.'_POSTBACK_HASH_CAN');
+			}
+			
+			$tv_campaign =(isset($paymentArray['campaign_id']))?$paymentArray['campaign_id']:"";
+			$tv_transactionId =(isset($_SESSION['click_id']))?$_SESSION['click_id']:"";
+			$tv_advSub = $_SESSION['gtm_conversion_step'.$mystep.'_orderid'];
+			$tv_amount = $_SESSION['gtm_conversion_step'.$mystep.'_total'];
+			
+			//transaction_id was point to click_id initially
+			//step1_campaignId and hoccode must be set in the $trackingVariables
+			$trackingVariables=array(
+					'step1_campaignId'=>$tv_campaign,
+					'hoccode'=>$hoccode,
+					'transaction_id'=>$tv_transactionId,
+					'adv_sub'=>$tv_advSub,
+					'amount'=>$tv_amount
+			);
+			echo hasofferPostback($trackingVariables);
+		$_SESSION['postback_conversion_step'.$mystep.'_tracked'] = 1;
+	}
+}
+?>
+<!-- End Postback Link to communicate back to hasoffers -->
+<!--  ------------------------------------------------------------------------------------END: GTM,VWO and HasOffers Tracking Section -----------------------------------------------------------------------------------------------  -->
+
+  <div id="top-content1">
+    <div class="container">
+      <div id="header">
+        <div id="logo"><a href="/"><img src="images/logo.png" /></a></div>
+        <div id="top-rgt">Call Us Toll Free&nbsp;&nbsp; <span><a href="tel:8442483710">844-248-3710</a></span></div>
+	  <img src="images/bc-2.jpg" alt="" class="s2-strip">
+
+      </div>
+      <div class="clearall"></div>
+      <div class="content">
+
+        <div style="padding-top:50px;">
+          <div class="content-inner" align="center">
+            <div class="thank-heading"><br><br>Thank You! </div>
+            <div class="thank-msg">
+						
+						<div style="max-width: 500px;">
+							<script src="https://fast.wistia.com/embed/medias/cjzvb9begw.jsonp" async></script><script src="https://fast.wistia.com/assets/external/E-v1.js" async></script><div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;"><div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;"><div class="wistia_embed wistia_async_cjzvb9begw seo=false videoFoam=true" style="height:100%;width:100%">&nbsp;</div></div></div>
+						</div>
+<br>
+<br>
+
+<div class="error">
+	<p>Your order details are at the bottom </p>
+	<p>of this page. Please scroll down.</p>
+
+</div>
+
+<br>
+<br>
+
+
+
+<!--new content added-->
+<div class="row-align-center borderFull radius0 none c-row c-wrapper row-6riVVDbDOx poster-pila-3334"
+id="row-6riVVDbDOx">
+  <!---->
+  <!---->
+  <div class="inner">
+    <!---->
+    <!--[-->
+    <!--[-->
+    <div class="noBorder radius0 none c-column c-wrapper col-_Wrcpt7FK3" id="col-_Wrcpt7FK3">
+      <!---->
+      <!---->
+      <div class="vertical inner">
+        <!---->
+        <!--[-->
+        <!--[-->
+        <div id="heading-YgDDXBnoj6" class="c-heading c-wrapper">
+          <!---->
+          <!---->
+          <!---->
+          <div class="heading-YgDDXBnoj6 text-output cheading-YgDDXBnoj6 noBorder radius0 none"
+          data-animation-class="">
+            <div>
+              <h1>
+                <em>
+                  <u>
+                    SPECIAL NEW CUSTOMER BONUS UNLOCKED:
+                  </u>
+                </em>
+                Unlock Your
+                <strong>
+                  FREE
+                </strong>
+                Silent Killer Risk Score Consultation &amp; Bonus Health Digital Bundle
+                (Valued at $226 in gifts)
+              </h1>
+            </div>
+          </div>
+          <div id="heading-uqy0jlJrwC " class="c-heading c-wrapper">
+            <div class="heading-uqy0jlJrwC text-output cheading-uqy0jlJrwC noBorder radius0 none"
+            data-animation-class="">
+              <div>
+                <h1 class="second-heading-pila">
+                  <em>
+                    90% of People Don’t Know They’re Living with a Silent Health Threat Until
+                    It’s Too Late…
+                  </em>
+                </h1>
+              </div>
+            </div>
+            <div id="paragraph-u846A4Ns23" class="c-paragraph c-wrapper">
+              <div class="paragraph-u846A4Ns23 text-output cparagraph-u846A4Ns23 noBorder radius0 none"
+              data-animation-class="">
+                <div>
+                  <p>
+                  </p>
+                  <p>
+                    Your order is confirmed, but there’s one
+                    <strong>
+                      <em>
+                        <u>
+                          critical
+                        </u>
+                      </em>
+                    </strong>
+                    step left to protect your health.
+                  </p>
+                  <p>
+                  </p>
+                  <p>
+                    Hidden health dangers could be putting your well-being at serious risk,
+                    and you may not even know it.
+                  </p>
+                  <p>
+                  </p>
+                  <p>
+                    Take your
+                    <strong>
+                      Silent Killer Risk Assessment
+                    </strong>
+                    now to uncover potential life-threatening conditions before they strike.
+                    This quick test will reveal if you’re in the
+                    <em>
+                      danger zone
+                    </em>
+                    , and our specialists will provide personalized health guidance to help
+                    safeguard your future.
+                  </p>
+                  <p>
+                  </p>
+                  <p>
+                    Act now! As a thank you for completing the assessment, you’ll receive
+                    our exclusive Health Digital Bundle ($297) – absolutely FREE.
+                  </p>
+                  <p>
+                  </p>
+                </div>
+              </div>
+              <!-- calender -->
+              <iframe src="https://s3.healthyhabits.team/widget/booking/02zcYsswn9EhrYhgAwgz"
+              style="width: 100%;border:none;overflow: hidden;margin:0 auto;" scrolling="no" id="c94GII8LDhoAJzaRzDtd_1727739974349" class="calender-pila">
+              </iframe>
+              <br>
+            </div>
+          </div>
+        </div>
+          </div>
+            </div>
+              </div>
+                </div>
+                
+		<script src="https://s3.healthyhabits.team/js/form_embed.js" type="text/javascript"></script>
+
+
+	<br><br>
+<a  class="scrollToCalender" style="color:black;text-decoration:none; cursor:pointer;">
+	<div class="products_section" >
+		<span><img src="images/white_plus.png" alt=""></span>
+		<div class="product_1">
+			<h3>Health Boost Bundle</h3>
+			<div class="free_copy_red">
+				Free copy of our best selling digital bundle
+			</div>
+			<img src="images/img_books1.png" alt="" class="prod_img_left">
+		</div>
+		<div class="product_1">
+			<h3>Chronic Disease Risk Score</h3>
+			<div class="free_copy_green">
+				Free $97 call to go over your chronic disease risk score
+			</div>
+			<img src="images/img_book2.png" alt="" class="prod_img_right">
+		</div>
+	</div>
+	</a>
+	<br><br>
+<a  class="scrollToCalender" style="color:black;text-decoration:none; cursor:pointer;">
+	<div class="claim">
+		claim <span>$226</span> in free gifts
+	</div>
+	</a>
+		<!--new content added-->
+
+	<div style="display:none;text-align: center; border: 3px solid red; width: 58%;padding-bottom: 30px; box-shadow: 3px 3px 6px #726f6f;">
+		<a href="https://ohp-oxt.s3.amazonaws.com/Type-II-Diabetes-Prevention-Ebook.pdf">
+			<img src="images/diabtes-book.png" style="display: block;margin: 0 auto;">
+		</a>
+		<p>Free Bonus (a $19.95 value)</p>
+		<a href="https://ohp-oxt.s3.amazonaws.com/Type-II-Diabetes-Prevention-Ebook.pdf" class="bookdownload-link">
+		Click here to download now
+	</a>
+	</div>
+<br>
+<br>
+	Note: Your order has been received and is currently being processed.  It will be shipped within 48 hours; <strong>Please allow 3 to 5 business days to reach you.  You will receive email confirmation as well.</strong>
+<br />
+<br />
+<p style="color:red;font-size:22px;"><strong>Be sure to check your JUNK/SPAM folder for your Order Confirmation.</strong></p>
+<br><br>
+	Order Number: <?php echo $_SESSION['gtm_conversion_main_orderid']; ?>
+
+<div style="width:80%;">
+	<div class="summary-row">
+		<div class="summary-col gray left">Product</div>
+		<div class="summary-col gray right">Price</div>
+	</div>
+	<?php 
+	$total = $_SESSION['products'][0]['price'];
+	$first_total = $total;
+	?>
+	<div class="summary-row">
+		<div class="summary-col left"><strong><?php echo $_SESSION['products'][0]['name']; ?></strong></div>
+		<div class="summary-col right">$<?php echo $_SESSION['products'][0]['price']; ?></div>
+	</div>
+
+	<div class="summary-row">
+		<div class="summary-col gray left"><strong>Order Total</strong></div>
+		<div class="summary-col gray right">$<strong><?php echo number_format($total, 2); ?></strong></div>
+	</div>
+
+
+	<?php	
+
+	if (count($_SESSION['products']) > 1 && isset($upsell) && $upsell->success)
+	{
+	?>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+	Order Number: <?php echo $upsell->data->transaction->order->id; ?>
+<div style="width:80%;">
+	<div class="summary-row">
+		<div class="summary-col gray left">Product</div>
+		<div class="summary-col gray right">Price</div>
+	</div>
+	<?php 
+	$total = 0;
+	$product_count = 0;
+	foreach($_SESSION['products'] as $product)
+	{
+		$product_count++;
+		if ($product_count > 1)
+		{
+			$total = $total + $product['price'];
+
+	?>
+		<div class="summary-row">
+			<div class="summary-col left"><strong><?php echo $product['name']; ?></strong></div>
+			<div class="summary-col right">$<?php echo $product['price']; ?></div>
+		</div>
+		<?php
+			}
+		}
+		?>
+	<div class="summary-row">
+		<div class="summary-col gray left"><strong>Order Total</strong></div>
+		<div class="summary-col gray right">$<strong><?php echo number_format($total, 2); ?></strong></div>
+	</div>
+
+	<?php
+	}
+
+if (isset($_SESSION['ebook_orderid']))
+{
+	$total = $total + STEP13_PRODUCT_PRICE;
+?>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+	Order Number: <?php echo $_SESSION['ebook_orderid'] ?>
+
+<div class="summary-row">
+	<div class="summary-col left"><strong>CBD Times Digital Magazine</strong></div>
+	<div class="summary-col right">$<?php echo STEP13_PRODUCT_PRICE; ?></div>
+</div>
+<div class="summary-row">
+	<div class="summary-col gray left"><strong>Order Total</strong></div>
+	<div class="summary-col gray right">$<?php echo STEP13_PRODUCT_PRICE; ?></strong></div>
+</div>
+
+<?php
+}
+?>
+
+	<div class="summary-row">
+		<div class="summary-col gray left"><strong>Grand Total</strong></div>
+		<div class="summary-col gray right">$<strong><?php echo number_format(count($_SESSION['products']) > 1 && isset($upsell) && $upsell->success ? $total + $first_total : $first_total, 2); ?></strong></div>
+	</div>
+
+	<br>
+	<br>
+
+
+</div>
+
+	<br>
+              <big>Our Customer Service number is: <br><br>844-248-3710</big>
+              <br><br>
+              And we can't wait to hear about your success story with Gluco Maxum!
+
+            </div>
+            <br />
+          </div>
+        </div>
+
+      </div>
+      <div class="clearall"></div>
+
+    </div>
+  </div>
+  <div class="clearall"></div>
+  <div id="footer">
+    <div id="infooter">
+      <img src="images/footer_img.jpg" style="float:left; margin:0;" />
+      <div class="clearall"></div>
+      <div id="footer-menu">
+
+        <br /><br />
+        <p class="ftrlinks" style="clear:both;">
+
+          <a href="/shared/privacy-policy.php" id="lnkCVV2" class="privacy-modal fancybox" title="Privacy Policy">Privacy Policy</a>  &nbsp;&nbsp;&nbsp;
+          <a href="/shared/terms-conditions2.php" id="lnkCVV2" class="terms-modal fancybox" title="Terms &amp; Conditions">Terms &amp; Conditions</a>   &nbsp;&nbsp;&nbsp;
+          <a href="/shared/customer-service.php" id="lnkCVV2" class="customer-modal fancybox" title="Contact Us">Contact Us</a> &nbsp;&nbsp;&nbsp;
+          <a href="/shared/guarantee.php" id="lnkCVV2" class="money-modal fancybox" title="365 Day Satisfaction Guarantee">365 Day Satisfaction Guarantee</a>
+        </p>
+      </div>
+      <div id="footer_logo"><img src="images/footer_logo.png" /><span style="font-size: 13px;color: #cccccc;margin-left: 100px;">Copyright&copy; <?php echo date('Y'); ?></span></div>
+    </div>
+  </div>
+	<script type="text/javascript" src="js/jquery-1.12.4.min.js"></script>
+
+<?php include 'includes/footer.php'; ?>
+  <script type="text/javascript">
+	var cboxOptions = {
+					  width: '95%',
+					  height: '95%',
+					  maxWidth: '60%',
+					  maxHeight: '960px',
+					}
+	$j(document).ready(function(){
+		$j('a.fancybox').click(function(e){
+			e.preventDefault();
+			var url=$j(this).attr('href');
+			$j.colorbox({
+				fixed:true,
+				top:10,
+				left:"20%",
+				width: cboxOptions.width,
+				  height: cboxOptions.height,
+				  maxWidth: cboxOptions.maxWidth,
+				  maxHeight: cboxOptions.maxHeight,
+				  initialWidth: cboxOptions.maxWidth,
+				  initialHeight: cboxOptions.maxHeight,
+				  reposition:true,
+				href:url
+				});
+			return false;
+		});
+	
+	});
+</script>	
+
+
+<script>
+
+const scrollButtons = document.querySelectorAll('.scrollToCalender');
+
+scrollButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelector('#c94GII8LDhoAJzaRzDtd_1727739974349').scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+</script>
+</body>
+</html>

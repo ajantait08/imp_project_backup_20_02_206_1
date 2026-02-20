@@ -1,0 +1,105 @@
+
+
+.new-ebk-hdr h3{
+    font-size: 38px;
+}
+
+.new-ebk-hdr h3 span:after {
+    width: 55px;
+    height: 55px;
+    background-size: 52px;
+    left: 129px;
+    top: 8px;
+}
+
+.new-ebook-wrpr h4 span{
+    font-size: 62px;
+}
+
+.new-ebook-wrpr h4{
+    font-size: 48px;
+    line-height: 66px;
+}
+
+.new-ebook-wrpr .ebook-main-img {
+    width: 100%;
+    margin-top: -99px;
+}
+
+.cmplt-checkout-btn{
+    margin-top: 0;
+    width: 92%;
+    font-size: 42px;
+    padding: 24px;
+}
+
+.no-thank.no-thank-new{
+  color: #767676;
+  font-weight: 600;
+
+}
+
+.ebknew-secur img{
+    width: 490px;
+}
+
+.upBox.ebook-upBox{
+    box-shadow: none;
+}
+
+footer{
+    border-top: none;
+    padding-top:20px;
+}
+
+
+
+/* mobile */
+
+@media(max-width:1023px){
+    .new-ebook-wrpr .ebook-main-img{
+        width: 86%;
+    }
+
+    .new-ebk-hdr{
+        padding: 20px 15px;
+    }
+    .new-ebk-hdr img {
+        width: 90px;
+    }    
+
+    .new-ebook-wrpr h4{
+        font-size: 45px;
+    }
+
+    .new-ebook-wrpr h4 span {
+        font-size: 58px;
+    }
+
+    .cmplt-checkout-btn{
+        width: 86%;
+    }
+
+    .no-thank-new img {
+        width: 28px;
+    }
+
+    
+}
+
+/* @media only screen and (-webkit-min-device-pixel-ratio: 2.75) {
+
+    .new-ebook-wrpr .ebook-main-img{
+        margin-top: -28px;
+    }
+
+}
+
+@media only screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) {
+          .new-ebook-wrpr .ebook-main-img{
+            margin-top: -95px;
+        }
+
+     } */
+
+ 

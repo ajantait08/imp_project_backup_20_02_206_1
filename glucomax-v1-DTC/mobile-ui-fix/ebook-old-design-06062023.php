@@ -1,0 +1,229 @@
+<?php
+include  '../config/config.php';
+include '../m1_ext/script1.php';
+if(isset($_GET['pro'])) {
+	$_SESSION['prosperid'] = $_GET['pro'];
+	$indexArray = unserialize(base64_decode($_GET['pro']));
+}
+if(isset($_GET['s']) && $_GET['s'] == 'success') {
+	$paymentArray = unserialize(base64_decode($_GET['pro2']));
+	$indexArray = unserialize(base64_decode($paymentArray['pro']));
+}
+?>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>StrictionD</title>
+<link href="../css/ebook.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="./css/colorbox/colorbox.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+</style>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/shared/vwo.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/inc/google_optimize.php'; ?>
+<!--  ------------------------------------------------------------------------------------GTM,VWO and HasOffers Tracking Section -----------------------------------------------------------------------------------------------  -->
+<?php
+if(!isset($_SESSION['gtm_conversion_step9_tracked'])){
+	$_SESSION['gtm_conversion_step9_tracked'] = 0;
+}
+if(!isset($_SESSION['gtm_conversion_step8_tracked'])){
+	$_SESSION['gtm_conversion_step8_tracked'] = 0;
+}
+if(isset($_SESSION['step8_purchased']) && $_SESSION['step8_purchased']){
+	$mystep=8;
+}
+else{
+	$mystep=9;
+}
+$_SESSION['step11_purchased'] = false;
+if(!isset($_SESSION['PAGE_VARIABLES_SET'])){
+	$_SESSION['PAGE_VARIABLES_SET'] = $mystep+1;
+}
+if($_SESSION['PAGE_VARIABLES_SET'] == $mystep+1){
+	if("Thankyou" == $_SESSION['PAGE_PRODUCT_NAME']){
+	$_SESSION['PAGE_STAGE_NO'] = $_SESSION['PAGE_STAGE_NO'] + 1;
+	}
+	else{
+		$_SESSION['PAGE_STEP_NO'] = $_SESSION['PAGE_STEP_NO'] + 1;
+		$_SESSION['PAGE_STAGE_NO'] = 1;
+		$_SESSION['PAGE_PRODUCT_NAME']=STEP13_PRODUCT_NAME;
+	}
+	$_SESSION['PAGE_VARIABLES_SET'] = 11;
+}
+?>
+<!--tracked information in gtm-->
+<?php if(isset($_SESSION['gtm_conversion_step'.$mystep.'_orderid']) && isset($_SESSION['gtm_conversion_step'.$mystep.'_total']) && ($_SESSION['gtm_conversion_step'.$mystep.'_tracked'] == 0 )): ?>
+	<!-- Ecommerce Tracking -->
+	  <script type="text/javascript">
+		  dataLayer=[{
+			  'transactionId': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_orderid']; ?>',
+			   'transactionTotal': '<?php if($_SESSION ["sisPurchased"] == "yes" && $_SESSION['gtm_conversion_safe_tracked']==false){echo $_SESSION['gtm_conversion_step'.$mystep.'_total']+ $_SESSION['gtm_conversion_safe_total'];}else{echo $_SESSION['gtm_conversion_step'.$mystep.'_total'];} ?>',
+			   'transactionProducts': [{
+							'name': '<?php echo constant('STEP'.$mystep.'_PRODUCT_NAME') ; ?>',
+							'sku': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_product_id']; ?>',
+							'category': '<?php echo STEP1_PRODUCT_NAME ; ?>',
+							'price': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_total']; ?>',
+							'quantity': '1'
+				   }],
+			   'transactionCampaign': '<?php echo $_SESSION['gtm_conversion_step'.$mystep.'_campaign_id']; ?>',
+			   'funnel': '<?php echo FUNNEL ; ?>',
+			   'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+			   'previousFunnelStep': 'STEP <?php echo $_SESSION['PREVIOUS_PAGE_STEP'] ; ?>',
+			   'currentFunnelStep' :'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP13_PRODUCT_NAME) ; ?>',
+			   'previousAction': 'Purchased',
+			   'userID': '<?php echo $_SESSION['gtm_conversion_customer_id']; ?>'
+		  }];
+	  </script>
+	  <?php $_SESSION['gtm_conversion_step'.$mystep.'_tracked'] = 1; ?>
+	<?php elseif ($_SESSION['gtm_conversion_step'.$mystep.'_tracked'] == 0 ) : ?>
+	<script>
+	 dataLayer=[{
+	   'funnel': '<?php echo FUNNEL ; ?>',
+	   'parentProduct' : '<?php echo STEP1_PRODUCT_NAME ; ?>',
+	   'previousFunnelStep': 'STEP <?php echo $_SESSION['PREVIOUS_PAGE_STEP'] ; ?>',
+	   'currentFunnelStep' :'STEP <?php echo ($_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP13_PRODUCT_NAME) ; ?>',
+	   'previousAction': 'Declined',
+	   'userID': '<?php echo $_SESSION['gtm_conversion_customer_id']; ?>'
+	 }];
+	</script>
+	<?php $_SESSION['gtm_conversion_step'.$mystep.'_tracked'] = 1; ?>
+		<!-- END: Ecommerce Tracking -->
+<?php endif; ?>
+<?php
+$_SESSION['PREVIOUS_PAGE_STEP']=$_SESSION['PAGE_STEP_NO']."-".$_SESSION['PAGE_STAGE_NO'].STEP13_PRODUCT_NAME;		
+?>
+</head>
+
+<body>
+<div class="up-bg">
+	<div class="up-top-hdr">SPECIAL OFFER ACTIVATED - DO NOT EXIT OR CLOSE THIS PAGE!</div>
+	<div id="container">
+    	<div class="upBox">
+        	<div class="upWdt"> 
+                <img src="../images/up-logo.png" class="up-logo">
+            </div>
+            <div class="up-hd"><p>WAIT! NEW VIP CUSTOMER ONE-TIME SPECIAL!</p></div>
+            <p class="up-txt1">TODAY ONLY! Get CBD TIMES at $19.93 per month.  Our lowest price ever!</p>
+            <div class="upProdBox">
+                <div class="up-prd-lft">
+                    <img src="../images/cover.png" class="ups-prd">
+                    <img src="../images/ebook-seal.png" class="up-seal">
+                    <div class="prd-lftBox">
+                        <img src="../images/ebook-quote.png" class="quto-img">
+                        <div class="clearall"></div>
+                    	<p class="uplft-t1">I've learned so much about healthy blood sugar and lipid levels!</p>
+                        <p class="uplft-t2">- Christopher J. Price</p>
+                    </div>   
+                </div>
+                <div class="up-prd-rgt">
+					<p class="prd-rgr-t1">Learn how CBD can help you lower blood sugar, reduce pain and help you lead a healthy, full life with our comprehensive<br /><strong><i>CBD Times Digital Magazine!</i></strong></p>
+                    <div class="clearall"></div>
+                    <div class="up-price-box">
+                     <p class="up-price-box-hd">Claim Your <strong><i>VIP SAVINGS</i></strong> NOW!</p>
+                     <ul class="up1-prc-list">
+                        <li><p class="up1-prc-list-p1"><strong>Retail Price</strong>:</p>
+                            <p class="up1-prc-list-p2">$49 <sup>.99</sup></p>
+                             <img src="../images/red-cut.png" class="red-cut">
+                         </li> 
+                         <li><p class="up1-prc-list-p1"><strong>Offer Price</strong>:</p>
+                            <p class="up1-prc-list-p3">$19<sup>.93</sup></p>
+                         </li>   
+                     </ul>
+                     <p class="clearall"></p>
+                     <a id="addToCart" href="javascript:void(0);"><img src="../images/ebook-btn.png" class="up-btn pulse"></a>
+                  </div>
+              	</div>
+            </div>
+           	<div class="clearall"></div>	
+            <a href="javascript:void(0);" class="no-thank"><img src="../images/no-thnx.png"> No thanks, I’m not interested</a>
+        </div>
+	</div>
+</div>
+
+<footer>
+    <div class="ftr-txt">
+		<a href="/shared/ebook-terms.php" class="fancybox">Terms & Conditions</a> | <a href="/shared/ebook-privacy.php" class="fancybox">Privacy Policy</a> | <a href="/shared/ebook-contact.php" class="fancybox">Contact Us</a><br /><span>Copyright &copy; <?php echo date("Y"); ?> - Healthy Habits</span>
+    </div>
+</footer>
+
+<form name='opt_in_form' id='opt_in_form' action='<?php echo $_SERVER['PHP_SELF']; ?>' method='post'>
+	<input type="hidden" name="pro2" id="pro2" value="<?php if(isset($_GET['pro2']))echo $_GET['pro2'];?>" />
+	<input type="hidden" name="s1ord" id="s1ord" value="<?php if(isset($_SESSION['gtm_conversion_main_orderid']))echo $_SESSION['gtm_conversion_main_orderid'];?>" />
+	<input type="hidden" id="nothanks" name="nothanks" value="0" />
+	<input type="hidden" id="mystep" name="mystep" value="13" />
+</form>
+
+<?php include '../includes/footer.php';?>
+
+<!-- Loading Gif-->
+<div id="loading" class="loading-bg" style="display:none;">
+  <div class="loading-bar">
+    <h1 style="font-family: 'Open Sans Condensed', sans-serif; font-size: 45px; margin-top: 70px;">Finalizing Your Order</h1>
+    <p>Thank you. We are processing your order.</p>
+    <p>
+      <img src="../images/loader.gif" data-pin-nopin="true">
+    </p>
+  </div>
+</div>
+
+<script type="text/javascript">
+    function loading() {
+        // add the overlay with loading image to the page
+        showLoadingPopup();
+        document.opt_in_form.submit();
+    }
+
+    function subparam() {
+		document.getElementById('nothanks').value = '1';
+		$j(".no-thank").on("click", function(){});
+
+		setTimeout(function() {
+			$j(".no-thank").on("click", function(e) {
+				e.preventDefault();
+				subparam();
+			});
+		}, 3000);
+
+		document.opt_in_form.submit();
+	}
+
+	$j(document).ready(function() {
+        $j(".no-thank").on("click",function(e) {
+            e.preventDefault();
+            subparam();
+        });
+
+        $j("#addToCart").on("click",function(e) {
+            e.preventDefault();
+            loading();
+		});
+		
+		var cboxOptions = {
+			width: '95%',
+			height: '95%',
+			maxWidth: '960px',
+			maxHeight: '960px',
+		}
+		
+		$j('a.fancybox').click(function(e){
+			e.preventDefault();
+			var url=$j(this).attr('href');
+			$j.colorbox({
+				width: cboxOptions.width,
+				height: cboxOptions.height,
+				maxWidth: cboxOptions.maxWidth,
+				maxHeight: cboxOptions.maxHeight,
+				href:url
+				});
+			return false;
+		});
+	});
+</script>
+
+</body>
+</html>

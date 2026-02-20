@@ -1,0 +1,745 @@
+@charset "utf-8";
+
+/* CSS Document */
+body {
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	margin: auto;
+	padding: 0;
+	background: #fff;
+	font-family: 'Open Sans', sans-serif;
+	font-weight: 400;
+}
+
+div,
+ul,
+h1,
+h2,
+h3,
+h4,
+h5,
+li,
+p,
+img,
+form,
+input,
+textarea {
+	margin: 0;
+	padding: 0;
+}
+
+table,
+tr,
+td {
+	border: 0;
+}
+
+a {
+	outline: none;
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover {
+	outline: none;
+	text-decoration: none;
+}
+
+img {
+	border: none;
+	max-width: 100%;
+}
+
+li {
+	list-style: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.clearall {
+	clear: both;
+	font-size: 1px;
+	line-height: 1px;
+	height: 1px;
+}
+
+#container {
+	width: 1004px;
+	margin: 0 auto;
+}
+
+/*============Upsell Page===============*/
+.up-bg {
+	float: left;
+	width: 100%;
+	text-align: center;
+	height: auto;
+	background: url(../images/up-bg.jpg) no-repeat center top;
+	padding-bottom: 60px;
+}
+
+.up-top-hdr {
+	float: left;
+	width: 100%;
+	height: 38px;
+	background: #ea0000;
+	font-size: 18px;
+	line-height: 18px;
+	color: #fff;
+	border-bottom: 4px dashed #fff;
+	padding: 8px;
+	position: relative;
+}
+
+.upBox {
+	float: left;
+	width: 100%;
+	background: #fff;
+	padding: 0 0 0 0;
+	border-left: 1px solid #c2c2c2;
+	border-right: 1px solid #c2c2c2;
+	border-bottom: 1px solid #c2c2c2;
+	-webkit-box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
+	padding: 0 0 25px 0;
+	margin-top: 0px;
+}
+
+.upWdt {
+	float: left;
+	width: 100%;
+	text-align: center;
+	padding: 25px 0 20px;
+}
+
+.up-logo {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.up-hd {
+	background: #ff0000;
+	float: left;
+	width: 100%;
+	height: 50px;
+	text-align: center;
+	padding: 11px 0;
+}
+
+.up-hd p {
+	font-size: 30px;
+	line-height: 30px;
+	color: #fff;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.up-txt1 {
+	font-family:Roboto;
+	display: inline-block;
+	font-size: 23px;
+	line-height: 32px;
+	color: #000000;
+	margin-top: 12px;
+	font-weight: 500;
+	font-style:italic;
+}
+
+.upProdBox {
+	float: left;
+	width: 94%;
+	background: #fff;
+	border-radius: 10px;
+	margin: 20px 3% 0 3%;
+	border: 1px solid #e1e7ff;
+	overflow: hidden;
+}
+
+.up-prd-lft {
+	float: left;
+	width: 40%;
+	height: 485px;
+	background: #28b8ea;
+	border-radius: 10px 0 0 10px;
+	position: relative;
+	text-align: center;
+	padding-top: 22px;
+}
+
+.ups-prd {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.up-seal {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
+
+.prd-lftBox {
+	float: left;
+	width: 100%;
+	background: #093463;
+	text-align: left;
+	padding: 15px 10px;
+	margin-top:5px;
+}
+
+.uplft-t1 {
+	font-size: 16px;
+	font-family:Roboto;
+	font-style:italic;
+	line-height: 23px;
+	color: #fff;
+	text-align:left;
+	margin-left: 10px;
+}
+
+.uplft-t2 {
+	font-size: 16px;
+	font-family:Roboto;
+	font-style:italic;
+	text-align:right;
+	color: #fff;
+	font-weight: 600;
+	margin-top: 10px;
+}
+
+.quto-img {
+	float: left;
+	margin: -30px 0 4px 0;
+}
+
+.up-prd-rgt {
+	float: right;
+	width: 55%;
+	text-align: center;
+	padding: 15px;
+}
+
+.prd-rgr-t1 {
+	font-size: 24px;	
+	font-family:Roboto;
+	line-height: 37px;
+	color: #004f6b;
+	font-weight: 400;
+	padding: 0px 26px;
+}
+
+.prd-rgr-t1 span {
+	text-decoration: underline;
+}
+
+.up-price-box {
+	background: #f3fdff;
+	border: 2px dashed #ff0000;
+	border-radius: 8px;
+	margin: 22px auto 0 auto;
+	padding: 15px 0;
+}
+
+.up-price-box-hd {
+	font-family:Roboto;
+	font-size: 29px;
+	line-height: 30px;
+	text-align: center;
+	color: #000000;
+}
+
+.up-price-box-hd span {
+	font-weight: 700;
+	color: #27702d;
+}
+
+ul.up1-prc-list {
+	margin: 15px 0 0 49px;
+}
+
+ul.up1-prc-list li {
+	background: url(../images/up-line-1.png) right 8px no-repeat;
+	width: 200px;
+	display: inline-block;
+	float: left;
+	margin: 0 0 0 0;
+	padding: 0 0 0 0;
+	position: relative;
+}
+
+ul.up1-prc-list li:nth-child(2) {
+	background: none;
+	width: 155px;
+}
+
+.up1-prc-list-p1 {
+	font-size: 18px;
+	line-height: 24px;
+	text-align: center;
+	color: #000000;
+	margin: 0 0 0 0;
+	padding: 0 0 0 13px;
+}
+
+.up1-prc-list-p2,
+.up1-prc-list-p3 {
+	font-family:Roboto;
+	font-size: 55px;
+	line-height: 50px;
+	text-align: center;
+	color: #000000;
+	font-weight: 500;
+	margin: -4px 0 0 0;
+	padding: 20px 0 20px 0;
+	position: relative;
+}
+
+.up1-prc-list-p3 {
+	color: #27702d;
+}
+
+.up1-prc-list-p2 sup,
+.up1-prc-list-p3 sup {
+	font-family:Roboto;
+	font-weight: 400;
+	font-size: 19px;
+}
+
+.up1-prc-list-p2 span,
+.up1-prc-list-p3 span {
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 19px;
+	position: absolute;
+	top: 35px;
+	right: 28px;
+	border-top: 1px solid #000;
+	width: 44px;
+}
+
+.up1-prc-list-p3 span {
+	right: 12px;
+	border-top: 1px solid #27702d;
+}
+
+.red-cut {
+	position: absolute;
+	top: 27px;
+	left: 39px;
+}
+
+.up-btn {
+	display: block;
+	margin: 15px auto 0 auto;
+}
+
+a.no-thank {
+	display: block;
+	font-size: 16px;
+	line-height: 18px;
+	text-align: center;
+	color: #8a8a8a;
+	margin: 0 auto 0 auto;
+	text-decoration: underline;
+	padding: 25px 0 0 0;
+	font-weight: bold;
+}
+
+a.no-thank img {
+	display: inline-block;
+	vertical-align: middle;
+	margin: -4px 3px 0 0;
+}
+
+/*============Upsell 3 Page===============*/
+.up-txt1 span {
+	font-size: 15px;
+}
+
+.up3-lft {
+	height: 478px;
+}
+
+.up3-prd {
+	margin-top: 0;
+}
+
+.up3-rgt {
+	width: 59%;
+}
+
+.up3-t1 {
+	font-size: 25px;
+	line-height: 30px;
+	color: #000;
+	font-weight: 700;
+}
+
+.up3-t1 span {
+	font-size: 29px;
+	color: #27702d;
+}
+
+.up3-t2 {
+	font-size: 19px;
+	line-height: 27px;
+	color: #4e76b0;
+	font-style: italic;
+	font-weight: 700;
+	margin-top: 15px;
+}
+
+ul.up3-list {
+	float: left;
+	text-align: left;
+	margin: 10px 0 0 0;
+	padding-left: 27px;
+}
+
+ul.up3-list li {
+	background: url(../images/up3-tike.png) no-repeat left 4px;
+	float: left;
+	width: 50%;
+	font-size: 19px;
+	color: #000;
+	font-weight: 600;
+	padding-left: 27px;
+	margin-top: 5px;
+}
+
+ul.up3-list li:nth-child(2),
+ul.up3-list li:nth-child(4) {
+	width: 45%;
+	margin-left: 20px;
+}
+
+.pack-box {
+	float: left;
+	width: 100%;
+	margin-top: 10px;
+}
+
+.pack-row {
+	float: left;
+	width: 100%;
+	padding: 5px 8px;
+	border: 1px solid #000;
+	margin-top: 7px;
+}
+
+.pack-row p {
+	float: left;
+	width: 100%;
+	font-size: 15px;
+	line-height: 29px;
+	color: #010101;
+	text-align: left;
+	font-weight: 600;
+	padding-left: 25px;
+	position: relative;
+}
+
+.pack-row p .chkbox {
+	position: absolute;
+	opacity: 0;
+}
+
+.pack-row p .chkbox+span {
+	position: absolute;
+	top: 6px;
+	left: 0;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border: 1px solid #000;
+	border-radius: 50%;
+}
+
+.pack-row p .chkbox:checked+span:after {
+	content: "";
+	position: absolute;
+	top: 3.4px;
+	left: 2.4px;
+	width: 4px;
+	height: 4px;
+	background: #000;
+	border: 2px solid #000;
+	border-radius: 50%;
+}
+
+.pack-row p .save {
+	float: right;
+	font-size: 16px;
+	line-height: 30px;
+	color: #fff;
+	text-align: center;
+	background: #27702d;
+	position: relative;
+	height: 30px;
+	padding: 0 20px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.pack-row p .save:before,
+.pack-row p .save:after {
+	content: '';
+	position: absolute;
+	top: 0;
+	border-top: 15px solid #27702d;
+	border-bottom: 15px solid #27702d;
+}
+
+.pack-row p .save:before {
+	border-left: 15px solid #fff;
+	left: 0;
+}
+
+.pack-row p .save:after {
+	border-right: 15px solid #fff;
+	right: 0;
+}
+
+/*============Upsell 4 Page===============*/
+.up4-prd {
+	margin-top: 10px;
+}
+
+.up4-lftBox {
+	margin-top: 25px;
+}
+
+/*----------------
+   FOOTER
+----------------*/
+footer {
+	float: left;
+	width: 100%;
+	text-align: center;
+	border-top: 1px solid #d8d8d8;
+	padding: 40px 0;
+}
+
+.ftr-txt {
+	font-size: 14px;
+	line-height: 24px;
+	text-align: center;
+	color: #000;
+}
+
+.ftr-txt span {
+	float: left;
+	width: 100%;
+	margin-top: 15px;
+}
+
+.ftr-txt a,
+.ftr-txt a:hover {
+	color: #000;
+	text-decoration: none;
+	padding: 0 5px;
+	text-transform: uppercase;
+}
+
+/*-------------pulse-------------------*/
+.pulse {
+	animation-name: pulse;
+	-webkit-animation-name: pulse;
+	animation-duration: 1.5s;
+	-webkit-animation-duration: 1.5s;
+	animation-iteration-count: infinite;
+	-webkit-animation-iteration-count: infinite;
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(0.9);
+	}
+
+	50% {
+		transform: scale(1);
+	}
+
+	100% {
+		transform: scale(0.9);
+	}
+}
+
+@-webkit-keyframes pulse {
+	0% {
+		-webkit-transform: scale(0.95);
+	}
+
+	50% {
+		-webkit-transform: scale(1);
+	}
+
+	100% {
+		-webkit-transform: scale(0.95);
+	}
+}
+
+.loading-bg {
+	position: fixed;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	background: rgba(0, 0, 0, 0.8);
+	z-index: 99999;
+}
+
+.loading-bar {
+	width: 649px;
+	height: 408px;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	margin: -200px 0 0 -325px;
+	background: rgba(255, 255, 255, 1);
+	font-family: Arial, Helvetica, sans-serif;
+	text-align: center;
+}
+
+/* ebook new design */
+
+.upWdt.upWdt-new{
+	float: none;
+}
+
+.new-ebk-hdr{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #010101;
+	padding: 15px 15px;
+}
+
+.new-ebk-hdr img{
+	width: 78px;
+    margin: 0 25px 0 0;
+}
+
+.new-ebk-hdr h3{
+	font-size: 45px;
+    color: #fff;
+    margin: 0;
+    font-weight: 600;
+	font-family: 'PT Sans', sans-serif;
+}
+
+.new-ebk-hdr h3 span{
+	color: #7ab11f;
+	display: inline-block;
+	position: relative;
+}
+
+.new-ebk-hdr h3 span:after{
+	content: '';
+    position: absolute;
+    width: 50px;
+    height: 52px;
+    background: url(../images/cussor1.png) no-repeat;
+    background-size: 42px;
+    background-position: center;
+    left: 60px;
+    top: 12px;
+}
+
+.new-ebook-wrpr h4{
+	margin: 0;
+    padding: 25px 40px 0;
+    text-align: left;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 55px;
+    position: relative;
+    z-index: 1;
+    word-break: break-word;
+    font-family: 'Alfa Slab One', cursive;
+    /* font-family: 'Source Serif Pro', serif; */
+    letter-spacing: 1px;
+}
+
+.new-ebook-wrpr h4 span{
+	color: #7ab11f;
+    font-weight: 900;
+    font-size: 50px;
+}
+
+.new-ebook-wrpr .ebook-main-img{
+	width: 75%;
+}
+
+.cmplt-checkout-btn{
+	display: flex;
+    background: #7ab11f;
+    padding: 18px;
+    color: #fff;
+    font-size: 35px;
+    font-weight: 700;
+    width: 88.2%;
+    align-items: center;
+    justify-content: center;
+    margin: 48px auto;
+    font-family: 'PT Sans', sans-serif;
+}
+
+.cmplt-checkout-btn img{
+	width: 45px;
+    margin-left: 25px;
+}
+
+.ebknew-secur{
+	text-align: center;
+}
+
+.ebknew-secur img{
+	width: 400px;
+}
+
+.no-thank-new img{
+	width: 25px;
+}
+
+#container.container-fluid{
+	width: 100%;
+}
+
+#container.container-fluid .upBox{
+	box-shadow: none;
+    padding-bottom: 0;
+}
+
+.up-bg.ebook-up-bg{
+	padding: 0;
+}
+
+.ebook-mdl{
+	display: flex;
+	flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+	padding: 40px 15px 0;
+}
+
+.ebk-mdl-img,
+.ebk-mdl-contnt{
+	width: 50%;
+}
+
+.no-thank.no-thank-new{
+	color: #D7CCB9;
+}
+
+.ebook-footer{
+	border-top: none;
+	/* padding-top: 20px; */
+}
+
+.ebook-upBox{
+	border: none;
+}

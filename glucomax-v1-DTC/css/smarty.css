@@ -1,0 +1,45 @@
+.address-menu {
+  overflow-y: scroll;
+  max-height: 13em;
+  box-shadow: 0 7px 7px rgba(0, 0, 0, 0.12);
+  color: #7d7d7d;
+  position: relative;
+  text-align: left;
+  width: inherit;
+  z-index: 10;
+}
+
+.address-menu li div {
+  padding: .75em;
+}
+
+.address-menu b {
+  color: #0a0a0a;
+}
+
+.address-menu .ui-menu-item-wrapper {
+  padding-left: 1em;
+}
+
+.billing-address-menu {
+  overflow-y: scroll;
+  max-height: 13em;
+  box-shadow: 0 7px 7px rgba(0, 0, 0, 0.12);
+  color: #7d7d7d;
+  position: relative;
+  text-align: left;
+  width: inherit;
+  z-index: 10;
+}
+
+.billing-address-menu li div {
+  padding: .75em;
+}
+
+.billing-address-menu b {
+  color: #0a0a0a;
+}
+
+.billing-address-menu .ui-menu-item-wrapper {
+  padding-left: 1em;
+}

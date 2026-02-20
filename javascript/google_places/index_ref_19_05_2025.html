@@ -1,0 +1,85 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.devbridge-autocomplete/1.4.11/jquery.autocomplete.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div id="search-box">
+        <div class="locationiq-autocomplete-control locationiq-bounds locationiq-control locationiq-autocomplete-expanded" id="search-box-area">
+          <input class="locationiq-autocomplete-input ui-autocomplete-input" id="search-box-input" title="Search" placeholder="Search for an address...">
+          <a class="locationiq-autocomplete-search-icon"></a>
+          <!-- <a class="locationiq-reset-control" id="reset-autocomplete" title="Reset">x</a> -->
+        </div>
+      </div>
+
+      <div id="result"></div>
+    </div>
+    <script type="text/javascript">
+      //Change this to your access token
+      //var locationiqKey = "pk.aa7f5d0539c5675b7f3429402939d8fa"
+      var locationiqKey = "pk.b7851a664c845b6a6c76d4d41a2ad5e6"
+
+
+      $('#search-box-input').autocomplete({
+        minChars: 3,
+        deferRequestBy: 250,
+        serviceUrl: 'https://api.locationiq.com/v1/autocomplete',
+        paramName: 'q',
+        params: {
+          // The input parameters to the API goes here
+          key: locationiqKey,
+          format: "json",
+          limit: 5
+        },
+        ajaxSettings: {
+          dataType: 'json'
+        },
+        formatResult: function(suggestion, currentValue) {
+          // Current value is the input query. We can use this to highlight the search phrase in the result
+          var format = "<div class='autocomplete-suggestion-name'>" + highlight(suggestion.data.display_place, currentValue) + "</div>" +
+            "<div class='autocomplete-suggestion-address'>" + highlight(suggestion.data.display_address, currentValue) + "</div>"
+          return format;
+        },
+        transformResult: function(response) {
+          var suggestions = $.map(response, function(dataItem) {
+            return {
+              value: dataItem.display_name,
+              data: dataItem
+            };
+          })
+
+          return {
+            suggestions: suggestions
+          };
+        },
+        onSelect: function(suggestion) {
+          displayLatLon(suggestion.data.display_name, suggestion.data.lat, suggestion.data.lon);
+        }
+      });
+
+      // For triggering reset
+      $("#reset-autocomplete").click(function() {
+        $('#search-box-input').val("");
+      });
+
+      //Displays the geocoding response in the "result" div
+      function displayLatLon(display_name, lat, lng) {
+        const resultString = display_name.split(",");
+        document.getElementById("result").innerHTML = resultString[resultString.length - 1] + "<br/> " + resultString[resultString.length - 2];
+        //var resultString = "You have selected " + display_name + "<br/>Lat: " + lat + "<br/>Lon: " + lng;
+        //document.getElementById("result").innerHTML = resultString;
+      }
+
+      function highlight(text, focus) {
+        var r = RegExp('(' + escapeRegExp(focus) + ')', 'gi');
+        return text.replace(r, '<strong>$1</strong>');
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&');
+      }
+    </script>
+  </body>
+</html>
